@@ -924,7 +924,7 @@ function go(p) {
   document.getElementById('btnPrev').style.display = p >= 0 ? 'block' : 'none';
   document.getElementById('btnNext').textContent = p === -1 ? L('시작하기')
     : p === REVIEW() ? L('제출하기')
-    : p === RAREAS.length - 1 ? L('다음 · 마지막 확인 →')
+    : p >= RAREAS.length - 1 ? L('다음 · 마지막 확인 →')
     : L('다음') + ' · ' + L(RAREAS[p + 1].mini) + ' →';
   if (p === REVIEW()) buildReview();
   if (p === DONE()) { try { localStorage.removeItem(DRAFT); } catch (e) {} }
@@ -947,7 +947,7 @@ function updateHeader() {
   document.getElementById('hSegs').innerHTML = RAREAS.map(function (x, i) {
     var l = rIn(x).filter(isReq);
     var w = i < page ? 100 : (i > page ? 0 : (l.length ? l.filter(function (q) { return answers[q.ridx]; }).length / l.length * 100 : 30));
-    return '<span title="' + esc(x.short) + '"><i style="width:' + w + '%"></i></span>';
+    return '<span title="' + esc(tr(x.short)) + '"><i style="width:' + w + '%"></i></span>';
   }).join('');
 }
 
@@ -960,7 +960,7 @@ function buildReview() {
       var val;
       if (q[6] === 'C') {
         var c3 = answers[q.ridx];
-        val = c3 ? '<span class="rvv">' + tr(c3) + '</span>' : '<span class="rvv no">' + '미응' + '답</span>';
+        val = c3 ? '<span class="rvv">' + tr(c3) + '</span>' : '<span class="rvv no">' + tr('미응답') + '</span>';
       } else if (q[6] === 'L') {
         var v = answers[q.ridx];
         val = v ? '<span class="rvv">' + v + ' · ' + L(SCALE[5 - v][1]) + '</span>' : '<span class="rvv no">' + L('미응답') + '</span>';
@@ -1101,7 +1101,7 @@ function cCard(q) {
     document.getElementById('cdT').textContent = tr(x.q);
     var B = document.getElementById('cdB'); B.innerHTML = '<ul>' + x.lines.map(li).join('') + '</ul>'; B.scrollTop = 0;
     document.getElementById('cdF').textContent = tr('출처') + ': ' + tr(CI_SRC) + ' · ' + x.c + (typeof LANG !== 'undefined' && LANG === 'ru' ? ' · ' + tr('실적 내용은 한국어 원문 그대로예요') : ' 추진 내용');
-    dim.classList.add('show'); dr.classList.add('show'); btn.setAttribute('aria-expanded', 'true');
+    dim.classList.add('show'); dr.classList.add('show'); btn.setAttribute('aria-expanded', 'true'); document.getElementById('cdX').setAttribute('aria-label', tr('닫기'));
     document.getElementById('cdX').focus({ preventScroll: true });
   }
   function closeAll(refocus) {
