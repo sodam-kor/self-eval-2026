@@ -471,6 +471,385 @@
   .lgsw input:focus-visible + .tr { outline: 2px solid #fff; outline-offset: 2px; }
   @media (min-width: 561px) { html[lang="ru"] .scale button { font-size: 11px; line-height: 1.25; word-break: break-word; } }
 </style>
+<style id="parent-ux">
+/* ===== 교직원 설문 전용 UI·UX 레이어 (staff 페이지에만 붙음 · 학생/학부모 영향 없음) ===== */
+html.sx {
+  --sub: #4e5968;          /* 흰 배경 대비 7.4:1 (기존 #6b7684 = 4.6:1) */
+  --faint: #5f6b7a;        /* 흰 배경 대비 5.4:1 (기존 #8b95a1 = 3.0:1) */
+  --bd: #dfe3e8;
+  --sel: #1f4db3; --sel-soft: #edf2fc;
+}
+html.sx body { font-size: calc(16px * var(--fs)); line-height: 1.6; }
+html.sx .fwrap, html.sx .hdr .in, html.sx .cta .in { max-width: 780px; }
+
+/* ---------- 첫 화면 ---------- */
+html.sx .cover { padding-bottom: 22px; }
+html.sx .cover .sx-kick { position: relative; font-size: calc(15px * var(--fs)); font-weight: 800; letter-spacing: -0.01em; margin-top: 14px; opacity: .95; }
+html.sx .cover .sx-kick2 { position: relative; display: inline-block; margin-top: 6px; font-size: calc(13.5px * var(--fs)); font-weight: 700; background: rgba(255,255,255,.16); border-radius: 999px; padding: 3px 11px; }
+html.sx .cover h1 { font-size: calc(30px * var(--fs)); margin: 12px 0 6px; }
+html.sx .cover p { font-size: calc(16px * var(--fs)); opacity: .95; line-height: 1.55; max-width: 34em; }
+html.sx .cover .chiprow { display: none; }
+html.sx .fsbox { top: 14px; right: 16px; }
+html.sx .fsbox .lb { font-size: 12.5px; color: #fff; opacity: .95; }
+html.sx .lgsw { display: none !important; }
+html.sx .fsctl { display: inline-flex; background: rgba(255,255,255,.18); border-radius: 10px; padding: 3px; gap: 2px; }
+html.sx .fsctl button { border: 0; background: transparent; color: #fff; font: inherit; font-weight: 700; font-size: 13px; padding: 5px 9px; border-radius: 8px; cursor: pointer; min-height: 32px; }
+html.sx .fsctl button.on { background: #fff; color: var(--ac); }
+html.sx .fsctl button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+html.sx .sx-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 2px 0 16px; }
+html.sx .sx-facts > div { background: var(--bg); border-radius: 12px; padding: 10px 12px; }
+html.sx .sx-facts .k { font-size: calc(13.5px * var(--fs)); color: var(--sub); font-weight: 700; }
+html.sx .sx-facts .v { font-size: calc(18px * var(--fs)); font-weight: 800; color: var(--ink); line-height: 1.35; }
+html.sx .sx-facts .v small { font-size: calc(13.5px * var(--fs)); font-weight: 600; color: var(--sub); display: block; }
+html.sx .road { margin: 4px 0 18px; }
+html.sx .road .n { font-size: calc(14px * var(--fs)); color: var(--ink); }
+html.sx .road .c { font-size: calc(13px * var(--fs)); color: var(--sub); }
+html.sx .road .p { font-size: 11.5px; font-weight: 800; color: var(--ac); }
+html.sx .field label { font-size: calc(16px * var(--fs)); color: var(--ink); font-weight: 800; }
+html.sx .field input { font-size: calc(18px * var(--fs)); min-height: 56px; border: 1.5px solid var(--bd); background: #fff; }
+html.sx .field input:focus { border-color: var(--ac); outline: 2px solid var(--ac-soft); }
+html.sx .lock { white-space: normal; overflow: visible; font-size: calc(15px * var(--fs)); color: var(--sub); line-height: 1.6; background: var(--bg); border-radius: 12px; padding: 10px 14px; margin-top: 12px; }
+html.sx .lock b { color: var(--ink); }
+html.sx .kbdhint { font-size: calc(14px * var(--fs)); color: var(--sub); margin-top: 8px; }
+
+/* ---------- 상단 고정 진행 영역 ---------- */
+html.sx .hdr .in { padding: 8px 18px 8px; }
+html.sx .hdr .no { width: auto; padding: 0 8px; height: 26px; font-size: 12px; letter-spacing: .02em; }
+html.sx .hdr .t1 { font-size: calc(16.5px * var(--fs)); }
+html.sx .hdr .t2 { display: none; }
+html.sx .hdr .cnt { font-size: calc(14px * var(--fs)); color: var(--sub); text-align: right; line-height: 1.3; }
+html.sx .hdr .cnt b { color: var(--ac); }
+html.sx .sx-hbtns { display: flex; gap: 6px; flex: 0 0 auto; }
+html.sx .sx-hb { border: 1.5px solid var(--bd); background: #fff; color: var(--ink); font: inherit; font-size: calc(13.5px * var(--fs)); font-weight: 700; border-radius: 10px; padding: 5px 10px; cursor: pointer; min-height: 36px; white-space: nowrap; }
+html.sx .sx-hb:hover { border-color: var(--ac); color: var(--ac); }
+html.sx .sx-hb[aria-expanded="true"] { background: var(--ac); border-color: var(--ac); color: #fff; }
+html.sx .sx-hb:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+html.sx .sx-hrow2 { display: flex; align-items: center; gap: 10px; margin-top: 7px; }
+html.sx .sx-hrow2 .segs { flex: 1; margin: 0; }
+html.sx .segs span { height: 6px; }
+html.sx .sx-save { font-size: calc(13px * var(--fs)); font-weight: 700; color: var(--sub); white-space: nowrap; }
+html.sx .sx-save.ok::before { content: "● "; color: #15803d; }
+html.sx .sx-save.ing::before { content: "● "; color: #b45309; }
+html.sx .sx-save.fail { color: #b91c1c; }
+html.sx .sx-cnt2 { display: none; font-size: calc(13px * var(--fs)); font-weight: 700; color: var(--sub); white-space: nowrap; }
+html.sx .sx-cnt2 b { color: var(--ac); }
+html.sx .sx-save button { border: 0; background: #fde8e8; color: #b91c1c; font: inherit; font-weight: 800; border-radius: 8px; padding: 2px 8px; margin-left: 4px; cursor: pointer; }
+html.sx .saved { display: none; }
+
+/* ---------- 챕터 머리 ---------- */
+html.sx .stage-title { margin: 18px 0 10px; }
+html.sx .stage-title .k { font-size: calc(14px * var(--fs)); letter-spacing: .02em; }
+html.sx .stage-title h2 { font-size: calc(26px * var(--fs)); line-height: 1.3; }
+html.sx .stage-title p { font-size: calc(16px * var(--fs)); color: var(--sub); }
+html.sx .sub-ind { font-size: calc(15px * var(--fs)); color: var(--sub); }
+
+/* ---------- 문항 카드 ---------- */
+html.sx .q { border-radius: 16px; padding: 14px 20px 14px; margin: 8px 0; box-shadow: none; border: 1px solid var(--bd); outline: 0; transition: border-color .15s, box-shadow .15s; }
+html.sx .q.missing { border-color: #e0802c; box-shadow: 0 0 0 2px #fbd9b8; }
+html.sx .q.missing .qh::after { content: "응답 필요"; flex: 0 0 auto; align-self: flex-start; margin-left: auto; font-size: calc(12.5px * var(--fs)); font-weight: 800; color: #9a3412; background: #fff1e6; border-radius: 6px; padding: 1px 7px; }
+html.sx .q.flash { box-shadow: 0 0 0 3px var(--ac-line); border-color: var(--ac); }
+html.sx .q .qh { gap: 10px; align-items: flex-start; }
+html.sx .q .qn { font-size: calc(19px * var(--fs)); line-height: 1.5; }
+html.sx .q .qx, html.sx .q .cqx { font-size: calc(19px * var(--fs)) !important; font-weight: 600; line-height: 1.5; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+html.sx .q .ck { width: 22px; height: 22px; top: 12px; right: 12px; font-size: 12px; }
+html.sx .q.answered .ck { animation: none; }
+html.sx .q .hint { font-size: calc(13.5px * var(--fs)); color: var(--sub); }
+
+/* 자율지표 5단계: 모든 선택지 같은 모양(중립), 선택 = 테두리 + 연한 배경 + ✓ */
+html.sx .scale { gap: 8px; margin-top: 12px; }
+html.sx .scale button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 52px; padding: 6px 4px;
+  background: #fff; border: 1.5px solid var(--bd); border-radius: 12px; color: var(--ink); font-size: calc(15.5px * var(--fs)); font-weight: 600; line-height: 1.25; white-space: normal; text-align: center; transition: border-color .12s, background .12s; }
+html.sx .scale button b { margin: 0; font-size: calc(17px * var(--fs)); font-weight: 800; color: var(--ink); }
+html.sx .scale button:hover { background: #f7f9fc; border-color: #b9c3cf; }
+html.sx .scale button.on { background: var(--sel-soft); border: 2px solid var(--sel); color: var(--sel); font-weight: 800; }
+html.sx .scale button.on b { color: var(--sel); }
+html.sx .scale button.on::after, html.sx .sc3 button.on::after { content: "✓"; position: absolute; top: 4px; right: 6px; font-size: 12px; font-weight: 900; color: #fff; background: var(--sel);
+  width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+html.sx .opt { font-size: calc(15.5px * var(--fs)); min-height: 44px; padding: 8px 15px; border: 1.5px solid var(--bd); background: #fff; color: var(--ink); }
+html.sx .opt.on { background: var(--sel-soft); border-color: var(--sel); color: var(--sel); font-weight: 800; }
+html.sx .q textarea { font-size: calc(17px * var(--fs)); border: 1.5px solid var(--bd); background: #fff; }
+
+/* ---------- 공통지표 ---------- */
+html.sx .p2guide { border: 1.5px solid #a7dcd3; background: #f3fbf9; font-size: calc(16px * var(--fs)); color: var(--ink); padding: 14px 18px; border-radius: 14px; }
+html.sx .p2guide .sx-std { margin-top: 9px; font-size: calc(14.5px * var(--fs)); }
+html.sx .p2guide .sx-std b { color: #0f766e; }
+html.sx .p2guide .lg { display: none; }
+html.sx .sx-std dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 4px 0 0; }
+html.sx .sx-std dt { font-weight: 800; } html.sx .sx-std dd { margin: 0; color: var(--sub); }
+html.sx .cind { font-size: calc(16.5px * var(--fs)); margin: 20px 2px 6px; color: #0f5f58; }
+html.sx .cind small { font-size: calc(13.5px * var(--fs)); color: var(--sub); }
+html.sx .crow { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-top: 10px; }
+html.sx .silbtn { font-size: calc(15px * var(--fs)); min-height: 40px; padding: 6px 14px; border-width: 1.5px; color: #0f5f58; background: #eef8f6; }
+html.sx .sx-silhint { font-size: calc(13.5px * var(--fs)); color: var(--sub); }
+html.sx .sc3 { gap: 8px; margin-top: 12px; }
+html.sx .sc3 button { position: relative; min-height: 60px; background: #fff; border: 1.5px solid var(--bd); border-radius: 12px; color: var(--sub); font-size: calc(14px * var(--fs)); }
+html.sx .sc3 button b { font-size: calc(18px * var(--fs)); color: var(--ink); }
+html.sx .sc3 button:hover { background: #f7f9fc; border-color: #b9c3cf; }
+html.sx .sc3 button.on, html.sx .sc3 button.on[data-v] { background: var(--sel-soft) !important; border: 2px solid var(--sel); color: var(--sel) !important; }
+html.sx .sc3 button.on b { color: var(--sel) !important; }
+
+/* ---------- 챕터 끝 응답 현황 ---------- */
+html.sx .sx-end { margin: 16px 0 6px; padding: 14px 18px; border-radius: 14px; background: #fff; border: 1.5px dashed #c5cdd6; font-size: calc(16px * var(--fs)); }
+html.sx .sx-end.ok { border-style: solid; border-color: #a9dcc5; background: #f2fbf6; }
+html.sx .sx-end .l1 b { color: var(--ac); }
+html.sx .sx-end .miss { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+html.sx .sx-end .miss span { color: #9a3412; font-weight: 800; margin-right: 2px; }
+html.sx .sx-chip { border: 1.5px solid #e0802c; background: #fff7ef; color: #9a3412; font: inherit; font-weight: 800; font-size: calc(15px * var(--fs)); border-radius: 10px; min-width: 40px; min-height: 36px; cursor: pointer; }
+html.sx .sx-go { border: 0; background: var(--ac); color: #fff; font: inherit; font-weight: 800; font-size: calc(14.5px * var(--fs)); border-radius: 10px; min-height: 36px; padding: 0 12px; cursor: pointer; }
+html.sx .sx-chip:focus-visible, html.sx .sx-go:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+
+/* ---------- 응답 현황(OMR) 패널 ---------- */
+html.sx .sx-omr { position: fixed; z-index: 70; top: 76px; right: max(12px, calc(50% - 390px)); width: 360px; max-width: calc(100vw - 24px); max-height: calc(100vh - 180px); overflow-y: auto; overscroll-behavior: contain;
+  background: #fff; border: 1px solid var(--bd); border-radius: 16px; box-shadow: 0 14px 36px rgba(15,23,42,.16); padding: 14px 16px; display: none; font-size: calc(15px * var(--fs)); }
+html.sx .sx-omr.show { display: block; animation: sxIn .16s ease-out; }
+html.sx .sx-omr h3 { margin: 0 0 2px; font-size: calc(17px * var(--fs)); }
+html.sx .sx-omr .lg { font-size: calc(13px * var(--fs)); color: var(--sub); margin-bottom: 8px; }
+html.sx .sx-omr .ch { margin: 10px 0 4px; font-weight: 800; display: flex; justify-content: space-between; gap: 8px; }
+html.sx .sx-omr .ch span { font-weight: 700; color: var(--sub); font-size: calc(13.5px * var(--fs)); }
+html.sx .sx-omr .sx-grid { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+html.sx .sx-omr .sx-grid button { min-width: 40px; height: 38px; padding: 0 6px; margin: 0; line-height: 1; border-radius: 9px; border: 1.5px solid var(--bd); background: #fff; color: var(--ink); font: inherit; font-weight: 800; font-size: calc(14px * var(--fs)); cursor: pointer; }
+html.sx .sx-omr .sx-grid button.sx-ok { background: var(--ac); border-color: var(--ac); color: #fff; }
+html.sx .sx-omr .sx-grid button.sx-o { border-style: dashed; }
+html.sx .sx-omr .cl { display: block; width: 100%; margin-top: 12px; border: 0; background: var(--bg); border-radius: 10px; min-height: 40px; font: inherit; font-weight: 800; cursor: pointer; }
+
+/* ---------- 추진 실적 열람창 ---------- */
+html.sx .cdrawer { width: 540px; }
+html.sx .cdrawer .dh .k { font-size: calc(14px * var(--fs)); }
+html.sx .cdrawer .dh .t { font-size: calc(18px * var(--fs)); font-weight: 800; }
+html.sx .cdrawer .db { font-size: calc(17px * var(--fs)); line-height: 1.6; padding: 14px 20px 20px; }
+html.sx .cdrawer .dx { width: 40px; height: 40px; }
+html.sx .sx-dsec { margin: 4px 0 14px; }
+html.sx .sx-dsec h4 { margin: 0 0 6px; font-size: calc(14.5px * var(--fs)); color: #0f5f58; letter-spacing: .01em; }
+html.sx .sx-q { background: #f3fbf9; border-left: 4px solid #0f766e; padding: 9px 12px; border-radius: 0 10px 10px 0; font-weight: 600; }
+html.sx .sx-acts { list-style: none; padding: 0; margin: 0; }
+html.sx .sx-acts > li { padding: 9px 0; border-top: 1px solid #edf0f3; }
+html.sx .sx-acts > li:first-child { border-top: 0; }
+html.sx .sx-acts .t { font-weight: 700; color: var(--ink); }
+html.sx .sx-acts ul { margin: 3px 0 0; padding-left: 18px; color: #333d4b; }
+html.sx .sx-acts ul li { margin: 2px 0; }
+html.sx .sx-num { font-weight: 800; color: #0f5f58; }
+html.sx .sx-dstd { background: var(--bg); border-radius: 12px; padding: 10px 14px; font-size: calc(15px * var(--fs)); }
+html.sx .sx-dstd dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 4px 0 0; }
+html.sx .sx-dstd dt { font-weight: 800; } html.sx .sx-dstd dd { margin: 0; color: var(--sub); }
+html.sx .cdrawer .df { display: flex; align-items: center; gap: 10px; font-size: calc(13px * var(--fs)); color: var(--sub); padding: 12px 20px; }
+html.sx .cdrawer .df .src { flex: 1; min-width: 0; }
+html.sx .sx-close { flex: 0 0 auto; border: 0; background: var(--ink); color: #fff; font: inherit; font-weight: 800; font-size: calc(15px * var(--fs)); border-radius: 12px; min-height: 46px; padding: 0 20px; cursor: pointer; }
+html.sx .sx-close:focus-visible, html.sx .cdrawer .dx:focus-visible { outline: 3px solid var(--ac-line); outline-offset: 2px; }
+html.sx .cpop { font-size: calc(15px * var(--fs)); width: 380px; }
+
+/* ---------- 최종 확인 · 완료 ---------- */
+html.sx .sx-sum { background: #fff; border: 1px solid var(--bd); border-radius: 16px; padding: 16px 18px; margin: 4px 0 12px; }
+html.sx .sx-sum .big { display: flex; gap: 10px; flex-wrap: wrap; }
+html.sx .sx-sum .big > div { flex: 1; min-width: 140px; background: var(--bg); border-radius: 12px; padding: 10px 14px; }
+html.sx .sx-sum .big .k { font-size: calc(14px * var(--fs)); color: var(--sub); font-weight: 700; }
+html.sx .sx-sum .big .v { font-size: calc(24px * var(--fs)); font-weight: 800; }
+html.sx .sx-sum .big .v.bad { color: #b45309; } html.sx .sx-sum .big .v.good { color: #15803d; }
+html.sx .sx-sum table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: calc(15.5px * var(--fs)); }
+html.sx .sx-sum td { padding: 8px 4px; border-top: 1px solid #edf0f3; vertical-align: middle; }
+html.sx .sx-sum td.st { white-space: nowrap; font-weight: 800; } html.sx .sx-sum td.st.ok { color: #15803d; } html.sx .sx-sum td.st.no { color: #b45309; }
+html.sx .sx-sum td.ed { text-align: right; width: 1%; }
+html.sx .sx-sum td.ed button { border: 1.5px solid var(--bd); background: #fff; font: inherit; font-weight: 700; font-size: calc(14px * var(--fs)); border-radius: 9px; min-height: 36px; padding: 0 12px; cursor: pointer; white-space: nowrap; }
+html.sx .sx-note { background: #fff8e6; border: 1px solid #f3dca5; color: #5b4300; border-radius: 12px; padding: 10px 14px; font-size: calc(15px * var(--fs)); margin: 0 0 12px; line-height: 1.55; }
+html.sx .rvt { font-size: calc(15px * var(--fs)); color: var(--ink); }
+html.sx .rvv { font-size: calc(14px * var(--fs)); }
+html.sx .done h2 { font-size: calc(26px * var(--fs)); }
+html.sx .done p { font-size: calc(17px * var(--fs)); color: var(--sub); }
+html.sx .sx-sent { display: inline-block; margin-top: 10px; background: #e3f6ee; color: #065f46; font-weight: 800; border-radius: 999px; padding: 5px 14px; font-size: calc(15px * var(--fs)); }
+
+/* ---------- 아래 버튼 ---------- */
+html.sx .cta button { min-height: 54px; font-size: calc(17px * var(--fs)); border-radius: 14px; }
+html.sx .cta .prev { color: var(--ink); }
+html.sx .cta .msg { font-size: calc(15px * var(--fs)); bottom: 68px; }
+
+/* ---------- 움직임 ---------- */
+@keyframes sxIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+html.sx .page, html.sx #reviewPage, html.sx #donePage { animation: sxIn .18s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  html.sx *, html.sx *::before, html.sx *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- 휴대폰 ---------- */
+@media (max-width: 560px) {
+  html.sx .cover h1 { font-size: calc(25px * var(--fs)); }
+  html.sx .fsbox { position: relative; top: auto; right: auto; display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: -2px -4px 10px 0; }
+  html.sx .fsbox .lb { display: block; font-size: 12.5px; margin: 0; }
+  html.sx .fsctl button { font-size: 13px; padding: 5px 9px; }
+  html.sx .cover .sx-kick { margin-top: 12px; }
+  html.sx .sx-facts .v small { font-size: calc(12.5px * var(--fs)); }
+  html.sx .sx-facts { gap: 6px; } html.sx .sx-facts > div { padding: 8px 9px; }
+  html.sx .sx-facts .v { font-size: calc(16px * var(--fs)); }
+  html.sx .q { padding: 14px 14px 14px; }
+  html.sx .q .qn, html.sx .q .qx, html.sx .q .cqx { font-size: calc(17.5px * var(--fs)) !important; }
+  html.sx .stage-title h2 { font-size: calc(23px * var(--fs)); }
+  /* 5단계는 가로 유지(번호 + 뜻), 아주 크게일 때만 세로 */
+  html.sx .scale { grid-template-columns: repeat(5, 1fr); gap: 5px; }
+  html.sx .scale button { flex-direction: column; text-align: center; padding: 6px 2px; min-height: 64px; font-size: calc(13px * var(--fs)); gap: 2px; }
+  html.sx .scale button b { width: auto; font-size: calc(17px * var(--fs)); }
+  html.sx.fs-xl .scale { grid-template-columns: 1fr; }
+  html.sx.fs-xl .scale button { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 50px; padding: 8px 14px; font-size: calc(15px * var(--fs)); text-align: left; }
+  html.sx .sc3 button { min-height: 58px; font-size: calc(12.5px * var(--fs)); }
+  html.sx .hdr .in { padding: 7px 12px 7px; }
+  html.sx .hdr .cnt { display: none; }
+  html.sx .sx-cnt2 { display: inline; }
+  html.sx .sx-save .lx { display: none; }
+  html.sx .hdr .no { font-size: 11px; padding: 0 6px; }
+  html.sx .sx-hb { padding: 4px 8px; font-size: calc(12.5px * var(--fs)); }
+  html.sx .sx-hb .lx { display: none; }
+  html.sx .sx-omr { top: auto; bottom: 0; right: 0; left: 0; width: 100%; max-width: 100%; max-height: 70vh; border-radius: 18px 18px 0 0; }
+  html.sx .cdrawer { width: 100%; }
+  html.sx .cdrawer .df { flex-wrap: wrap; } html.sx .sx-close { width: 100%; }
+  html.sx .cta button { min-height: 52px; }
+}
+
+/* ===== 최종 검수(12/3) 반영: 작은 글씨 14px 이상, 휴대폰 확인 목록 2줄 ===== */
+html.sx .fsbox .lb, html.sx .fsctl button { font-size: 14px; }
+html.sx .brand .s2 { font-size: 14px; }
+html.sx .road .p, html.sx .hdr .no { font-size: 14px; }
+html.sx .road .c, html.sx .sx-save, html.sx .sx-cnt2 { font-size: calc(14px * var(--fs)); }
+html.sx .cover .sx-kick2, html.sx .sx-facts .k, html.sx .sx-facts .v small, html.sx .sx-hb, html.sx .sx-silhint,
+html.sx .cind small, html.sx .qh .hint, html.sx .df .src, html.sx .sx-omr .lg, html.sx .sx-omr .ch span { font-size: calc(14.5px * var(--fs)); }
+html.sx .rvn { font-size: calc(14px * var(--fs)); }
+html.sx .sx-shared { display: block; margin-top: 4px; }
+@media (max-width: 560px) {
+  html.sx .fsbox .lb, html.sx .fsctl button { font-size: 14px; }
+  html.sx .hdr .no { font-size: 13px; padding: 0 6px; }  /* 휴대폰: 배지는 13px(제목 자리 확보) */
+  html.sx .road .p { font-size: 11.5px; white-space: nowrap; }
+  html.sx .sx-facts .v small, html.sx .sx-hb { font-size: calc(14px * var(--fs)); }
+  html.sx .scale button { font-size: calc(14px * var(--fs)); padding: 6px 1px; line-height: 1.25; word-break: keep-all; }
+  html.sx .sc3 button { font-size: calc(14px * var(--fs)); line-height: 1.3; word-break: keep-all; }
+}
+html.sx .rvt { white-space: normal !important; text-overflow: clip !important; overflow: hidden; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.4; }
+html.sx #resume .sx-sub { display: block; font-size: calc(14px * var(--fs)); color: var(--sub); font-weight: 500; margin-top: 2px; }
+/* 휴대폰: 챕터 지도는 3칸×2줄, 상단 버튼은 글씨 크기와 상관없이 고정 → 제목과 겹치지 않게 */
+html.sx .hdr .top > :not(.no):not(.sx-hbtns) { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 560px) {
+  html.sx .road { grid-template-columns: repeat(3, 1fr) !important; row-gap: 10px; }
+  html.sx .road::before { display: none; }
+  html.sx .road .p { font-size: 13px; }
+  html.sx .road .n, html.sx .road .c { font-size: 14px; }
+  html.sx .sx-hb { font-size: 14px; padding: 4px 7px; }
+  html.sx.fs-up .hdr .top { flex-wrap: wrap; row-gap: 6px; }
+  html.sx.fs-up .hdr .top .sx-hbtns { order: -1; width: 100%; justify-content: flex-end; }
+}
+@media (max-width: 360px) {
+  html.sx .hdr .top { flex-wrap: wrap; row-gap: 6px; }
+  html.sx .hdr .top .sx-hbtns { order: -1; width: 100%; justify-content: flex-end; }
+}
+
+/* ===== 학부모 설문 전용 레이어 (parent 페이지에만 붙음 · 학생용 CSS 복사본 · staff_ux.css 위에 덧씌움) ===== */
+html.sx.pa { --sel: #2753c9; --sel-soft: #edf2fd; --ok: #0f8a5f; --ok-soft: #e9f8f1; }
+
+/* ---------- 첫 화면 ---------- */
+html.pa .st-lang { position: relative; z-index: 3; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 6px 16px 6px 10px; margin: 0 0 12px;
+  background: #fff; color: var(--ac); border: 0; border-radius: 999px; font: inherit; cursor: pointer; box-shadow: 0 4px 14px rgba(15,23,42,.18); text-align: left; }
+html.pa .st-lang .g { font-size: 22px; line-height: 1; }
+html.pa .st-lang b { font-size: 16px; font-weight: 800; }
+html.pa .st-lang small { display: block; font-size: 14px; font-weight: 600; color: var(--sub); line-height: 1.2; }
+html.pa .st-lang b + small { margin-left: 2px; }
+html.pa .st-lang:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+html.pa .st-lang { flex-wrap: wrap; column-gap: 8px; row-gap: 0; }
+html.pa .cover .sx-kick { margin-top: 4px; }
+html.pa .cover h1 { font-size: calc(27px * var(--fs)); }
+html.pa .sx-facts .v small { font-size: calc(14px * var(--fs)); }
+html.pa #clsBox { background: #f5f8ff; border: 1.5px solid #d6e0fb; border-radius: 14px; padding: 12px 14px 14px; }
+html.pa #clsLbl { display: none; }
+html.pa .st-step { font-size: calc(15.5px * var(--fs)); color: var(--ink); margin-bottom: 8px; line-height: 1.5; }
+html.pa .clsrow { display: grid !important; grid-template-columns: auto 1fr auto 1fr; align-items: center; gap: 8px 10px; }
+html.pa .st-sl { font-weight: 800; font-size: calc(15.5px * var(--fs)); color: var(--ink); white-space: nowrap; }
+html.pa .clsrow select { min-height: 52px; font-size: calc(17px * var(--fs)); font-weight: 700; border-radius: 12px; border: 1.5px solid #c7d2ea; background-color: #fff; width: 100%; min-width: 0; }
+html.pa .clsrow select:focus { border-color: var(--ac); outline: 3px solid rgba(39,83,201,.2); }
+html.pa #resume .st-rh { font-weight: 800; }
+html.pa #resume .go, html.pa #resume .new { min-height: 44px; font-size: calc(15px * var(--fs)); }
+
+/* ---------- 상단 ---------- */
+html.pa .sx-hbtns .lgpill { font-size: 14px; min-height: 36px; padding: 4px 10px; }
+
+/* ---------- 문항: 답한 문항은 한눈에 ---------- */
+html.pa .q.answered { border-color: #bfe6d3; background: linear-gradient(0deg, #fff, #fff) padding-box; box-shadow: inset 4px 0 0 var(--ok); }
+html.pa .q.answered .ck { background: var(--ok); color: #fff; border-color: var(--ok); }
+html.pa .scale button.on, html.pa .sc3 button.on, html.pa .sc3 button.on[data-v] { background: var(--sel) !important; border-color: var(--sel) !important; color: #fff !important; }
+html.pa .scale button.on b, html.pa .sc3 button.on b { color: #fff !important; }
+html.pa .scale button.on::after, html.pa .sc3 button.on::after { background: #fff; color: var(--sel); }
+html.pa .st-mine { font-size: calc(15px * var(--fs)); color: var(--sub); margin: 0 2px 8px; }
+html.pa .rv .rvv:not(.no) { font-weight: 800; }
+
+/* ---------- 완료 화면 ---------- */
+html.pa #donePage { text-align: center; padding-top: 34px; }
+html.pa #donePage .c { width: 84px; height: 84px; line-height: 84px; font-size: 42px; background: linear-gradient(135deg, #e8efff, #e9f8f1); color: var(--ok); }
+html.pa #donePage h2 { font-size: calc(26px * var(--fs)); }
+html.pa #donePage p { font-size: calc(17px * var(--fs)); max-width: 26em; margin-left: auto; margin-right: auto; line-height: 1.6; }
+html.pa .st-close { margin-top: 12px; font-size: calc(14.5px * var(--fs)); color: var(--sub); }
+
+/* ---------- 휴대폰: 응답 버튼은 세로 목록(번역 문장이 잘리지 않게) · 여백 줄이기 ---------- */
+@media (max-width: 560px) {
+  html.pa .cover h1 { font-size: calc(23px * var(--fs)); }
+  html.pa .st-lang { margin-bottom: 8px; }
+  html.pa .scale { display: flex !important; flex-direction: column; gap: 6px; }
+  html.pa .scale button, html.pa.fs-xl .scale button { flex-direction: row !important; justify-content: flex-start; align-items: center; gap: 12px; min-height: 48px; padding: 6px 14px; font-size: calc(15.5px * var(--fs)); text-align: left; line-height: 1.3; }
+  html.pa .scale button b { width: 1.2em; text-align: center; flex: 0 0 auto; }
+  html.pa .sc3 button { font-size: calc(14px * var(--fs)); }
+  html.pa .q { margin: 6px 0; }
+  html.pa .clsrow { grid-template-columns: auto 1fr; }
+  html.pa .st-step { font-size: calc(15px * var(--fs)); }
+}
+@media (max-width: 380px) {
+  html.pa .sc3 { gap: 6px; }
+  html.pa .sc3 button { padding-left: 2px; padding-right: 2px; }
+}
+
+/* 번역 · 좁은 화면 보정 */
+html.pa[lang="ru"] .q.missing .qh::after { content: "Нужен ответ"; }
+@media (max-width: 560px) {
+  html.pa .hdr .top { flex-wrap: wrap; row-gap: 6px; }
+  html.pa .hdr .top .sx-hbtns { order: -1; width: 100%; justify-content: flex-end; }
+  html.pa .hdr .top .sx-hbtns .lgpill { margin-right: auto; }
+  html.pa .sx-sum table { table-layout: fixed; }
+  html.pa .sx-sum td { word-break: keep-all; overflow-wrap: anywhere; }
+  html.pa .sx-sum td:first-child { width: 42%; }
+  html.pa .sx-sum td.st { white-space: normal; font-size: calc(14px * var(--fs)); }
+  html.pa .sx-sum td.ed { width: auto; }
+  html.pa .sx-sum td.ed button { padding: 0 8px; }
+  html.pa .sx-sum .big > div { min-width: 120px; }
+}
+/* 러시아어 · 큰 글씨: 긴 단어가 화면 밖으로 나가지 않게 */
+html.pa .sc3 > button, html.pa .scale > button, html.pa .rv .rvi { min-width: 0; max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 560px) {
+  html.pa.fs-up[lang="ru"] .sc3, html.pa.fs-xl .sc3 { grid-template-columns: 1fr !important; display: grid; }
+  html.pa.fs-up[lang="ru"] .sc3 button, html.pa.fs-xl .sc3 button { min-height: 50px; flex-direction: row; justify-content: flex-start; gap: 10px; text-align: left; padding: 8px 14px; }
+}
+@media (max-width: 560px) {
+  /* 최종 확인 표: 단계 이름은 한 줄 전체, 그 아래에 개수 · 상태 · 고치기 */
+  html.pa .sx-sum table, html.pa .sx-sum tbody { display: block; }
+  html.pa .sx-sum tr { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 10px; border-top: 1px solid #edf0f3; padding: 6px 0; }
+  html.pa .sx-sum td { border-top: 0; padding: 2px 2px; width: auto !important; }
+  html.pa .sx-sum td:first-child { grid-column: 1 / -1; font-weight: 700; }
+  html.pa .sx-sum td.ed button { min-height: 40px; }
+  /* 상단 두 번째 줄 · 아래 버튼: 긴 번역도 줄바꿈 */
+  html.pa .sx-hrow2 { flex-wrap: wrap; row-gap: 4px; }
+  html.pa .cta .in { min-width: 0; }
+  html.pa .cta .next { min-width: 0; white-space: normal; line-height: 1.2; overflow-wrap: anywhere; }
+}
+
+/* ===== 학부모용 추가 ===== */
+/* 최종 확인: 문항 전체 표시(잘림 없음) */
+html.pa .rvt { -webkit-line-clamp: unset !important; display: block !important; white-space: normal !important; overflow: visible !important; }
+/* 복수 선택 문항: 고른 항목을 분명하게 */
+html.pa .opts .opt { min-height: 46px; font-size: calc(15.5px * var(--fs)); border-radius: 12px; }
+html.pa .opts .opt.on { background: var(--sel) !important; border-color: var(--sel) !important; color: #fff !important; font-weight: 800; }
+html.pa .opts .opt.on::before { content: "✓ "; }
+html.pa .q textarea { font-size: calc(16px * var(--fs)); min-height: 110px; }
+html.pa #donePage .c { background: linear-gradient(135deg, #fff3e6, #eaf1ff); }
+@media (max-width: 560px) {
+  /* 자녀 학년·반: 이름표 위, 고르는 칸 아래 (번역해도 칸이 좁아지지 않게) */
+  html.pa .clsrow { grid-template-columns: 1fr 1fr !important; row-gap: 4px; }
+  html.pa .clsrow .st-sl { grid-row: 1; }
+  html.pa .clsrow select { grid-row: 2; }
+  /* 러시아어: 공통지표 3단계 버튼은 세로로 (단어가 끊기지 않게) */
+  html.pa[lang="ru"] .sc3 { grid-template-columns: 1fr !important; display: grid; }
+  html.pa[lang="ru"] .sc3 button { min-height: 50px; flex-direction: row; justify-content: flex-start; gap: 10px; text-align: left; padding: 8px 14px; overflow-wrap: normal; }
+}
+
+</style>
 </head>
 <body>
 
@@ -1202,6 +1581,349 @@ if (AUDK === 'T') document.getElementById('lgPill').style.display = 'none';
 
 applyStatic(); renderDue();
 setRole(AUDK); placeSticky(); go(-1); checkDraft(); checkSent();
+</script>
+<script id="parent-ux-js">
+/* ===== 학부모 설문 전용 UI·UX 레이어 =====
+   확정된 학생용(student_ux)을 복사해 학부모용으로 고침 (student_ux 파일은 건드리지 않음). 문항·순서·척도·저장 구조·번역 문구는 그대로 두고 화면 표시와 이동만 돕는다.
+   학부모 페이지에만 붙음 (교직원·학생 페이지 영향 없음). 새로 넣는 안내 문구는 한국어/러시아어 둘 다 가짐. */
+(function () {
+  if (typeof AUDK === 'undefined' || AUDK !== 'P') return;
+  var D = document, H = D.documentElement;
+  H.classList.add('sx', 'pa');
+  function $(s, r) { return (r || D).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); }
+  function RUx() { return LANG === 'ru'; }
+  function T(ko, ru) { return RUx() ? ru : ko; }
+  function reqOf(a) { return rIn(a).filter(isReq); }
+  function card(ridx) { return D.getElementById('card-' + ridx); }
+  function numOf(c) { var k = c.charCodeAt(0); return k >= 0x2460 && k <= 0x2473 ? k - 0x245F : k >= 0x3251 && k <= 0x325F ? k - 0x323C : k >= 0x32B1 && k <= 0x32BF ? k - 0x328D : c; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ---------- 공용 기기 보호: 30분 넘게 손대지 않은 임시 저장은 지움 ---------- */
+  var DRAFT_T = DRAFT + '-t', IDLE = 30 * 60 * 1000;
+  var _set = Storage.prototype.setItem, _rm = Storage.prototype.removeItem;
+  function draftExpired() {
+    var t = 0; try { t = +localStorage.getItem(DRAFT_T) || 0; } catch (e) {}
+    return !t || Date.now() - t > IDLE;
+  }
+  function dropDraft() { try { _rm.call(localStorage, DRAFT); _rm.call(localStorage, DRAFT_T); } catch (e) {} }
+  if (draftExpired()) {
+    dropDraft();
+    var rs0 = D.getElementById('resume'); if (rs0 && /설문이 있어요|незаконченная/.test(rs0.textContent)) { rs0.style.display = 'none'; rs0.innerHTML = ''; }
+  }
+
+  /* ---------- 글씨 크기: 기본 / 크게 / 아주 크게 ---------- */
+  var FS = [['1', '기본', 'Обычный'], ['1.15', '크게', 'Крупный'], ['1.3', '아주 크게', 'Очень крупный']];
+  var curFs = '1';
+  function fsName(v) { var f = FS.filter(function (x) { return x[0] === v; })[0]; return T(f[1], f[2]); }
+  function setFs(v) {
+    if (!FS.some(function (f) { return f[0] === v; })) v = '1';
+    curFs = v;
+    H.style.setProperty('--fs', v); H.classList.toggle('fs-xl', v === '1.3'); H.classList.toggle('fs-up', v !== '1');
+    $$('.fsctl button').forEach(function (b) { var on = b.getAttribute('data-fs') === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    var hb = $('#sxFs'); if (hb) hb.innerHTML = '<span class="lx">' + T('글씨 ', 'Шрифт: ') + '</span>' + fsName(v);
+    try { localStorage.setItem('survey-fs', v); } catch (e) {}
+  }
+  function buildFsCtl() {
+    var ctl = $('.fsctl'); if (!ctl) return;
+    var fresh = ctl.cloneNode(false);
+    fresh.setAttribute('role', 'group'); fresh.setAttribute('aria-label', T('글씨 크기', 'Размер шрифта'));
+    fresh.innerHTML = FS.map(function (f) { return '<button type="button" data-fs="' + f[0] + '">' + T(f[1], f[2]) + '</button>'; }).join('');
+    ctl.parentNode.replaceChild(fresh, ctl);
+    fresh.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setFs(b.getAttribute('data-fs')); });
+    setFs(curFs);
+  }
+  window.fitAll = function () { $$('.qx').forEach(function (el) { el.style.fontSize = ''; el.classList.add('wrapok'); }); };
+
+  /* ---------- 첫 화면 ---------- */
+  var cover = $('.cover');
+  cover.insertAdjacentHTML('afterbegin', '<button type="button" class="st-lang" id="stLang" aria-label="언어 바꾸기 / Сменить язык"></button>');
+  D.getElementById('stLang').addEventListener('click', function () { setLang(RUx() ? 'ko' : 'ru'); });
+  var h1 = D.getElementById('iH1');
+  h1.insertAdjacentHTML('beforebegin', '<div class="sx-kick" id="stKick"></div>');
+  $('#road').insertAdjacentHTML('beforebegin', '<div class="sx-facts" id="stFacts"></div>');
+  $('#clsBox').insertAdjacentHTML('afterbegin', '<div class="st-step" id="stStep"></div>');
+
+  function renderIntro() {
+    var nReq = RLIKERT.length, nOpt = RQ.length - nReq;
+    D.getElementById('stLang').innerHTML = '<span class="g">🌐</span>' + (RUx() ? '<b>한국어</b><small>Корейский</small>' : '<b>Русский язык</b><small>러시아어로 보기</small>');
+    D.getElementById('stKick').textContent = T('2026학년도 청학중학교 교육공동체 만족도 조사', 'Опрос удовлетворённости 2026 · школа Чхонхак');
+    var t = new Date(); t.setHours(0, 0, 0, 0);
+    var d = Math.round((new Date(CFG.end + 'T00:00:00') - t) / 86400000);
+    var dd = d > 0 ? 'D-' + d : d === 0 ? T('오늘 마감', 'Сегодня последний день') : T('마감일 지남', 'Срок прошёл');
+    D.getElementById('stFacts').innerHTML =
+      '<div><div class="k">' + T('문항 수', 'Вопросов') + '</div><div class="v">' + (nReq + nOpt) + T('문항', '') + '<small>' + T('필수 ' + nReq + ' · 선택 ' + nOpt, 'обязат. ' + nReq + ' · по желанию ' + nOpt) + '</small></div></div>' +
+      '<div><div class="k">' + T('예상 시간', 'Время') + '</div><div class="v">' + T('약 ' + ROLE_INFO.P.mins + '분', '~' + ROLE_INFO.P.mins + ' мин') + '<small>' + T('선택 문항은 비워도 돼요', 'вопросы по желанию можно пропустить') + '</small></div></div>' +
+      '<div><div class="k">' + T('마감', 'Срок') + '</div><div class="v">' + T(CFG.endLabel, '8 дек.') + '<small>' + dd + '</small></div></div>';
+    D.getElementById('stStep').innerHTML = T('<b>시작 전에</b> 자녀의 학년과 반을 골라 주세요. 자녀가 여럿이면 한 자녀를 기준으로 응답해 주세요. 성함은 받지 않습니다.', '<b>Перед началом</b> выберите класс вашего ребёнка. Если детей несколько, отвечайте за одного из них. Имя не требуется.');
+    var gl = $('#clsBox .clsrow');
+    if (gl && !$('.st-sl', gl)) {
+      $('#gSel').insertAdjacentHTML('beforebegin', '<span class="st-sl" id="stGl"></span>');
+      $('#cSel').insertAdjacentHTML('beforebegin', '<span class="st-sl" id="stCl"></span>');
+    }
+    D.getElementById('stGl').textContent = T('자녀 학년', 'Параллель ребёнка');
+    D.getElementById('stCl').textContent = T('반', 'Класс');
+    $('#gSel').setAttribute('aria-labelledby', 'stGl'); $('#cSel').setAttribute('aria-labelledby', 'stCl');
+    D.getElementById('lockTx').innerHTML = T(
+      '<b>🔒 익명 응답</b> · 성함은 받지 않습니다. 자녀 학년·반은 반별 참여율 확인에만 쓰이며 <b>응답 내용과 따로 저장</b>되어, 누가 어떻게 응답했는지 알 수 없습니다.' +
+      '<span class="sx-shared"><b>💾 자동 저장</b> · 응답은 이 기기에 임시로 저장되어 창을 닫아도 이어서 하실 수 있습니다. 마지막에 <b>‘제출하기’</b>를 눌러야 학교로 전달됩니다.</span>' +
+      '<span class="sx-shared"><b>📱 함께 쓰는 기기</b> · 가족이 함께 쓰는 휴대폰·PC라면 끝까지 제출해 주세요. 30분 동안 아무 입력이 없으면 임시 저장은 지워집니다.</span>',
+      '<b>🔒 Анонимно</b> · Имя не требуется. Класс ребёнка нужен только для подсчёта участия и <b>хранится отдельно от ответов</b>, поэтому нельзя узнать, кто как ответил.' +
+      '<span class="sx-shared"><b>💾 Автосохранение</b> · Ответы временно сохраняются на этом устройстве — можно закрыть окно и продолжить позже. В конце нажмите <b>«Отправить»</b>, чтобы ответы попали в школу.</span>' +
+      '<span class="sx-shared"><b>📱 Общее устройство</b> · Если устройством пользуется вся семья, пожалуйста, отправьте анкету до конца. Через 30 минут без действий черновик удаляется.</span>');
+    var lb = $('.fsbox .lb'); if (lb) lb.textContent = T('글씨 크기', 'Размер шрифта');
+    var cx = D.getElementById('cdX'); if (cx) cx.setAttribute('aria-label', T('닫기', 'Закрыть'));
+    var s2 = $('.brand .s2'); if (s2) s2.textContent = T('2026 학교 교육활동 만족도 조사 · 학부모용', 'Опрос удовлетворённости 2026 · для родителей');
+    buildFsCtl();
+    decorateRoad();
+  }
+
+  /* 이어서 하기 / 제출 기록 안내 — 함께 쓰는 기기를 생각한 문구 */
+  var _cd = window.checkDraft;
+  window.checkDraft = function () {
+    if (draftExpired()) { dropDraft(); return; }
+    _cd();
+    var box = D.getElementById('resume'); if (box.style.display !== 'block' || !$('.go', box)) return;
+    var n = 0; try { n = Object.keys(JSON.parse(localStorage.getItem(DRAFT)).answers || {}).length; } catch (e) {}
+    var go_ = $('.go', box), nw = $('.new', box);
+    var head = T('작성하시던 설문이 있습니다 · <b>' + n + '문항</b> 응답', 'Есть недавно начатая анкета · отвечено: <b>' + n + '</b>');
+    var sub = T('직접 작성하시던 설문이 아니라면 <b>‘새로 시작’</b>을 눌러 주세요. 이전 내용은 지워집니다.', 'Если это не ваша анкета, нажмите <b>«Начать заново»</b> — прежние ответы удалятся.');
+    $$('br', box).forEach(function (b) { b.remove(); });
+    Array.prototype.slice.call(box.childNodes).forEach(function (nd) { if (nd !== go_ && nd !== nw) box.removeChild(nd); });
+    box.insertAdjacentHTML('afterbegin', '<div class="st-rh">' + head + '</div><div class="sx-sub">' + sub + '</div>');
+    go_.textContent = T('이어서 하기', 'Продолжить'); nw.textContent = T('새로 시작', 'Начать заново');
+    nw.addEventListener('click', dropDraft);
+  };
+  window.checkSent = function () {
+    var t = null; try { t = localStorage.getItem(SENT); } catch (e) {}
+    if (!t) return;
+    var box = D.getElementById('resume');
+    if (box.style.display === 'block') return;
+    box.innerHTML = T('✓ 이 기기에서 제출된 설문이 있습니다. 감사합니다!<br><span class="sx-sub">이미 제출하셨다면 다시 하지 않으셔도 됩니다. 다른 보호자께서 응답하시려면 그대로 시작해 주세요.</span>',
+      '✓ С этого устройства анкета уже отправлялась. Спасибо!<br><span class="sx-sub">Если вы уже отправили анкету, повторно отправлять не нужно. Другой родитель может просто начать заново.</span>');
+    box.style.display = 'block';
+  };
+
+  /* 챕터 지도에 PART 표시 */
+  function decorateRoad() {
+    $$('#road > div').forEach(function (el, i) {
+      if (!RAREAS[i] || $('.p', el)) return;
+      el.insertAdjacentHTML('afterbegin', '<div class="p">' + (RAREAS[i].part2 ? 'PART 01' : 'PART 02') + '</div>');
+    });
+  }
+
+  /* ---------- 상단 고정 진행 영역 ---------- */
+  var top = $('#hdr .top');
+  top.insertAdjacentHTML('beforeend', '<div class="sx-hbtns"><button type="button" class="sx-hb" id="sxOmrBtn" aria-expanded="false" aria-controls="sxOmr"></button>' +
+    '<button type="button" class="sx-hb" id="sxFs"></button></div>');
+  var lgPill = D.getElementById('lgPill'); $('.sx-hbtns').insertBefore(lgPill, $('#sxOmrBtn'));   // 언어 버튼도 같은 줄에
+  var segs = D.getElementById('hSegs');
+  segs.insertAdjacentHTML('beforebegin', '<div class="sx-hrow2" id="sxRow2"></div>');
+  D.getElementById('sxRow2').appendChild(segs);
+  D.getElementById('sxRow2').insertAdjacentHTML('beforeend', '<span class="sx-cnt2" id="sxCnt2"></span><span class="sx-save" id="sxSave" role="status" aria-live="polite"></span>');
+  D.getElementById('sxFs').addEventListener('click', function () {
+    var i = FS.map(function (f) { return f[0]; }).indexOf(curFs);
+    setFs(FS[(i + 1) % FS.length][0]);
+  });
+  function hdrLabels() {
+    D.getElementById('sxOmrBtn').textContent = T('응답 현황', 'Мои ответы');
+    D.getElementById('sxFs').setAttribute('aria-label', T('글씨 크기 바꾸기', 'Изменить размер шрифта'));
+    setFs(curFs);
+  }
+
+  function overallPct() { var n = RLIKERT.filter(function (q) { return answers[q.ridx]; }).length; return Math.round(n / RLIKERT.length * 100); }
+  var _uh = window.updateHeader;
+  window.updateHeader = function () {
+    _uh();
+    if (page < 0 || page >= RAREAS.length) return;
+    var a = RAREAS[page], lk = reqOf(a), done = lk.filter(function (q) { return answers[q.ridx]; }).length;
+    D.getElementById('hNo').textContent = 'STEP ' + (page + 1);
+    D.getElementById('hCnt').innerHTML = (a.extra ? T('선택 응답', 'по желанию') : T('이 단계 ', 'Шаг: ') + '<b>' + done + '</b>/' + lk.length) +
+      '<br>' + T('전체 ', 'Всего ') + '<b>' + overallPct() + '%</b>';
+    D.getElementById('sxCnt2').innerHTML = (a.extra ? T('선택', 'по желанию') : '<b>' + done + '</b>/' + lk.length) + ' · ' + T('전체 ', 'всего ') + '<b>' + overallPct() + '%</b>';
+    $$('.sx-end').forEach(renderEnd);
+    if (omr.classList.contains('show')) renderOmr();
+  };
+
+  /* ---------- 자동 저장 상태(실제 저장 결과와 연동) + 마지막 작성 시각 ---------- */
+  var saveEl = D.getElementById('sxSave'), saveTm = null;
+  function setSave(state) {
+    saveEl.className = 'sx-save ' + state;
+    if (state === 'ing') saveEl.textContent = T('저장 중…', 'Сохранение…');
+    else if (state === 'ok') saveEl.innerHTML = '<span class="lx">' + T('이 기기에 ', '') + '</span>' + T('저장됨', 'Сохранено');
+    else { saveEl.innerHTML = T('저장 실패', 'Не сохранено') + ' <button type="button" id="sxRetry">' + T('다시 시도', 'Повторить') + '</button>'; D.getElementById('sxRetry').onclick = function () { save(); }; }
+  }
+  Storage.prototype.setItem = function (k, v) {
+    if (k !== DRAFT) return _set.apply(this, arguments);
+    setSave('ing');
+    try {
+      _set.apply(this, arguments); _set.call(this, DRAFT_T, String(Date.now()));
+      clearTimeout(saveTm); saveTm = setTimeout(function () { setSave('ok'); }, 250);
+    } catch (e) { clearTimeout(saveTm); setSave('fail'); throw e; }
+  };
+
+  /* ---------- 문항 꾸미기 (문항 내용은 그대로) ---------- */
+  function decoratePages() {
+    $$('.page').forEach(function (pg) {
+      var pi = +pg.getAttribute('data-page'), a = RAREAS[pi];
+      if (!a || pg.getAttribute('data-sx')) return;
+      pg.setAttribute('data-sx', '1');
+      var k = $('.stage-title .k', pg);
+      if (k) k.textContent = 'STEP ' + (pi + 1) + ' / ' + RAREAS.length + ' · ' + (a.part2 ? T('PART 01 공통지표', 'ЧАСТЬ 1 · общие показатели') : T('PART 02 학교 교육활동', 'ЧАСТЬ 2 · образовательная деятельность'));
+      var p = $('.stage-title p', pg);
+      if (p && !a.part2 && !a.extra) p.textContent = tr(a.name) + ' · ' + reqOf(a).length + T('문항', ' вопр.');
+      $$('.sc3', pg).forEach(function (s) { s.setAttribute('role', 'group'); s.setAttribute('aria-label', T('평가 선택', 'Выбор оценки')); });
+      $$('.scale', pg).forEach(function (s) { s.setAttribute('role', 'group'); s.setAttribute('aria-label', T('응답 선택', 'Выбор ответа')); });
+      $$('.scale button', pg).forEach(function (b) { b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false'); });
+      pg.insertAdjacentHTML('beforeend', '<div class="sx-end" data-p="' + pi + '" aria-live="polite"></div>');
+    });
+    $$('.sx-end').forEach(renderEnd);
+    decorateRoad();
+  }
+  D.addEventListener('click', function (e) {
+    var b = e.target.closest('.scale button'); if (!b) return;
+    $$('button', b.parentNode).forEach(function (x) { x.setAttribute('aria-pressed', x.classList.contains('on') ? 'true' : 'false'); });
+  });
+
+  /* ---------- 단계 끝 응답 현황 + 미응답 바로가기 ---------- */
+  function renderEnd(el) {
+    var pi = +el.getAttribute('data-p'), a = RAREAS[pi]; if (!a) return;
+    if (a.extra) { el.className = 'sx-end ok'; el.innerHTML = '<div class="l1">' + T('이 단계는 <b>선택</b> 문항입니다. 비워 두셔도 제출할 수 있습니다.', 'Этот шаг <b>по желанию</b>. Можно оставить пустым.') + '</div>'; return; }
+    var lk = reqOf(a), miss = lk.filter(function (q) { return !answers[q.ridx]; });
+    el.className = 'sx-end' + (miss.length ? '' : ' ok');
+    el.innerHTML = '<div class="l1">' + T(lk.length + '문항 중 <b>' + (lk.length - miss.length) + '문항</b>에 응답하셨습니다.', 'Отвечено <b>' + (lk.length - miss.length) + '</b> из ' + lk.length + '.') +
+      (miss.length ? '' : T(' 모두 응답하셨습니다 ✓', ' Всё готово ✓')) + '</div>' +
+      (miss.length ? '<div class="miss"><span>' + T('아직 응답하지 않은 문항 ' + miss.length + '개', 'Без ответа: ' + miss.length) + '</span>' +
+        miss.map(function (q) { return '<button type="button" class="sx-chip" data-q="' + q.ridx + '" aria-label="' + T(q.rno + '번 문항으로 이동', 'Перейти к вопросу ' + numOf(q.rno)) + '">' + q.rno + '</button>'; }).join('') +
+        '<button type="button" class="sx-go" data-q="' + miss[0].ridx + '">' + T('미응답 문항으로 이동', 'К вопросу без ответа') + '</button></div>' : '');
+  }
+  function jumpTo(ridx, pi) {
+    closeOmr();
+    if (typeof pi === 'number' && pi !== page) go(pi);
+    var c = card(ridx); if (!c) return;
+    setTimeout(function () {
+      c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      c.classList.add('flash'); setTimeout(function () { c.classList.remove('flash'); }, 1600);
+      var f = $('.scale button, .sc3 button', c); if (f) f.focus({ preventScroll: true });
+    }, 60);
+  }
+  D.addEventListener('click', function (e) {
+    var b = e.target.closest('.sx-end .sx-chip, .sx-end .sx-go'); if (!b) return;
+    jumpTo(+b.getAttribute('data-q'));
+  });
+  D.addEventListener('click', function (e) {
+    if (!e.target.closest('#btnNext') || page < 0 || page >= RAREAS.length) return;
+    var miss = reqOf(RAREAS[page]).filter(function (q) { return !answers[q.ridx]; });
+    if (miss.length) setTimeout(function () { toast(T('아직 응답하지 않은 문항이 ' + miss.length + '개 있습니다.', 'Есть вопросы без ответа: ' + miss.length + '.')); }, 0);
+  }, true);
+
+  /* ---------- 응답 현황 패널 ---------- */
+  D.getElementById('v-form').insertAdjacentHTML('beforeend', '<div class="sx-omr" id="sxOmr" role="dialog"></div>');
+  var omr = D.getElementById('sxOmr'), omrBtn = D.getElementById('sxOmrBtn');
+  function renderOmr() {
+    omr.setAttribute('aria-label', T('응답 현황', 'Мои ответы'));
+    omr.innerHTML = '<h3>' + T('응답 현황', 'Мои ответы') + '</h3><div class="lg">' + T('번호를 누르면 그 문항으로 이동합니다 · 채워진 칸 = 응답함 · 점선 = 선택 문항', 'Нажмите номер, чтобы перейти · закрашено = есть ответ · пунктир = по желанию') + '</div>' +
+      RAREAS.map(function (a, pi) {
+        var qs = rIn(a), lk = reqOf(a), n = lk.filter(function (q) { return answers[q.ridx]; }).length;
+        return '<div class="ch">' + pad2(pi + 1) + '. ' + esc(tr(a.short)) + '<span>' + (a.extra ? T('선택', 'по желанию') : n + '/' + lk.length) + '</span></div><div class="sx-grid">' +
+          qs.map(function (q) {
+            var done = isReq(q) ? !!answers[q.ridx] : false;
+            return '<button type="button" class="sx-n' + (done ? ' sx-ok' : '') + (isReq(q) ? '' : ' sx-o') + '" data-q="' + q.ridx + '" data-p="' + pi + '" aria-label="' + esc(tr(a.short)) + ' ' + numOf(q.rno) + (done ? T(' 응답함', ' — есть ответ') : isReq(q) ? T(' 미응답', ' — нет ответа') : T(' 선택 문항', ' — по желанию')) + '">' + numOf(q.rno) + '</button>';
+          }).join('') + '</div>';
+      }).join('') + '<button type="button" class="cl" id="sxOmrClose">' + T('닫기', 'Закрыть') + '</button>';
+  }
+  function openOmr() { renderOmr(); omr.classList.add('show'); omrBtn.setAttribute('aria-expanded', 'true'); var f = $('.sx-grid button', omr); if (f) f.focus({ preventScroll: true }); }
+  function closeOmr() { if (!omr.classList.contains('show')) return; omr.classList.remove('show'); omrBtn.setAttribute('aria-expanded', 'false'); }
+  omrBtn.addEventListener('click', function () { omr.classList.contains('show') ? (closeOmr(), omrBtn.focus()) : openOmr(); });
+  omr.addEventListener('click', function (e) {
+    if (e.target.id === 'sxOmrClose') { closeOmr(); omrBtn.focus(); return; }
+    var b = e.target.closest('.sx-grid button'); if (b) jumpTo(+b.getAttribute('data-q'), +b.getAttribute('data-p'));
+  });
+  D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && omr.classList.contains('show')) { closeOmr(); omrBtn.focus(); } });
+  D.addEventListener('click', function (e) { if (omr.classList.contains('show') && !omr.contains(e.target) && e.target !== omrBtn) closeOmr(); });
+
+  /* ---------- 최종 확인 화면: 요약 + (기존) 문항별 내 답 목록 ---------- */
+  var _br = window.buildReview;
+  window.buildReview = function () {
+    _br();
+    var el = D.getElementById('reviewPage'), title = $('.stage-title', el);
+    var tot = RLIKERT.length, done = RLIKERT.filter(function (q) { return answers[q.ridx]; }).length, miss = tot - done;
+    var optDone = RQ.filter(function (q) { return !isReq(q); }).filter(function (q) {
+      var c = card(q.ridx); return c && ($('.opt.on', c) || ($('textarea', c) && $('textarea', c).value.trim()));
+    }).length;
+    var firstMiss = RLIKERT.filter(function (q) { return !answers[q.ridx]; })[0];
+    var rows = RAREAS.map(function (a, pi) {
+      var lk = reqOf(a), n = lk.filter(function (q) { return answers[q.ridx]; }).length;
+      var st = a.extra ? '<td class="st ok">' + T('선택', 'по желанию') + '</td>' : n === lk.length ? '<td class="st ok">' + T('완료 ✓', 'готово ✓') + '</td>' : '<td class="st no">' + T('미응답 ', 'осталось ') + (lk.length - n) + '</td>';
+      return '<tr><td>' + pad2(pi + 1) + '. ' + esc(tr(a.short)) + '</td><td>' + (a.extra ? rIn(a).length + T('문항(선택)', ' (по желанию)') : n + ' / ' + lk.length) + '</td>' + st +
+        '<td class="ed"><button type="button" data-p="' + pi + '">' + T('수정하기', 'Изменить') + '</button></td></tr>';
+    }).join('');
+    title.insertAdjacentHTML('afterend',
+      '<div class="sx-sum"><div class="big">' +
+      '<div><div class="k">' + T('응답한 필수 문항', 'Обязательные: отвечено') + '</div><div class="v">' + done + ' / ' + tot + '</div></div>' +
+      '<div><div class="k">' + T('미응답 필수 문항', 'Обязательные: без ответа') + '</div><div class="v ' + (miss ? 'bad' : 'good') + '">' + miss + T('개', '') + '</div></div>' +
+      '<div><div class="k">' + T('선택 문항', 'По желанию') + '</div><div class="v">' + optDone + ' / ' + (RQ.length - tot) + '</div></div></div>' +
+      (miss ? '<div style="margin-top:10px"><button type="button" class="sx-go" data-p2="' + firstMiss.ridx + '">' + T('미응답 문항으로 이동', 'К вопросу без ответа') + '</button></div>' : '') +
+      '<table>' + rows + '</table></div>' +
+      '<div class="st-mine">' + T('아래에서 <b>선택하신 응답</b>을 확인하실 수 있습니다. 고치실 문항을 누르면 그 문항으로 이동합니다.', 'Ниже — <b>ваши ответы</b>. Нажмите на вопрос, чтобы изменить ответ.') + '</div>');
+    el.insertAdjacentHTML('beforeend', '<div class="sx-note">' + T('<b>아직 제출 전입니다.</b> 아래 <b>‘제출하기’</b>를 눌러야 학교로 전달됩니다. 한 번만 제출하시면 됩니다.', '<b>Анкета ещё не отправлена.</b> Нажмите <b>«Отправить»</b> внизу. Отправлять нужно один раз.') + '</div>');
+    $$('.sx-sum td.ed button', el).forEach(function (b) { b.onclick = function () { go(+b.getAttribute('data-p')); }; });
+    var g = $('.sx-sum .sx-go', el);
+    if (g) g.onclick = function (e) {
+      e.stopPropagation();
+      var q = RLIKERT.filter(function (x) { return x.ridx === +g.getAttribute('data-p2'); })[0];
+      var pi = RAREAS.map(function (a) { return rIn(a).indexOf(q) >= 0; }).indexOf(true);
+      jumpTo(q.ridx, pi);
+    };
+  };
+
+  /* ---------- 완료 화면 ---------- */
+  function renderDone() {
+    var dp = D.getElementById('donePage');
+    var old = $('.st-done', dp); if (old) old.remove();
+    var now = new Date();
+    var ic = $('.c', dp); if (ic) ic.textContent = '💐';
+    $('h2', dp).textContent = T('설문에 참여해 주셔서 감사합니다', 'Спасибо за участие в опросе!');
+    D.getElementById('doneTx').textContent = T('보내주신 소중한 의견은 결대로자람학교 성장평가와 학교자체평가에 쓰이고, 내년 교육계획에 꼭 반영하겠습니다.', 'Ваше мнение будет учтено при оценке школы и при планировании образования на следующий год.');
+    D.getElementById('doneTx').insertAdjacentHTML('afterend',
+      '<div class="st-done"><div class="sx-sent">' + T('제출 완료', 'Отправлено') + ' · ' + (now.getMonth() + 1) + T('월 ', '.') + now.getDate() + T('일 ', ' ') + pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + '</div>' +
+      '<div class="st-close">' + T('이 기기에 남아 있던 임시 저장은 지워졌습니다. 이제 창을 닫으셔도 됩니다.', 'Черновик на этом устройстве удалён. Теперь окно можно закрыть.') + '</div></div>');
+  }
+  var _go = window.go;
+  window.go = function (p) {
+    _go(p);
+    if (p === REVIEW()) D.getElementById('btnNext').textContent = T('제출하기', 'Отправить');
+    if (p === DONE()) { dropDraft(); renderDone(); }
+  };
+
+  /* ---------- 언어 바꾸기: 기존 기능(답 유지) 그대로 + 새 문구도 함께 바꿈 ---------- */
+  var _sl = window.setLang;
+  window.setLang = function (l) {
+    /* 화면에 보던 문항을 기억했다가, 번역 후에도 같은 문항이 같은 자리에 오게 함 (번역문 길이가 달라도) */
+    var hb = (D.getElementById('hdr').getBoundingClientRect().bottom || 0) + 4, anchor = null, off = 0;
+    $$('.page[style*="block"] .q').some(function (c) { var r = c.getBoundingClientRect(); if (r.bottom > hb) { anchor = c.id; off = r.top; return true; } return false; });
+    _sl(l);
+    renderIntro(); hdrLabels();
+    if (page >= 0) {
+      updateHeader();
+      var c = anchor && D.getElementById(anchor);
+      if (c && page < RAREAS.length) window.scrollTo({ top: window.scrollY + c.getBoundingClientRect().top - off });
+    }
+  };
+
+  /* ---------- 시작 ---------- */
+  var fsSaved = '1'; try { fsSaved = localStorage.getItem('survey-fs') || '1'; } catch (e) {}
+  curFs = FS.some(function (f) { return f[0] === fsSaved; }) ? fsSaved : '1';
+  renderIntro(); hdrLabels();
+  var rs = D.getElementById('resume');
+  if (rs.style.display === 'block') { rs.style.display = 'none'; rs.innerHTML = ''; window.checkDraft(); window.checkSent(); }
+  decoratePages();
+  new MutationObserver(decoratePages).observe(D.getElementById('pages'), { childList: true });
+  new MutationObserver(decorateRoad).observe(D.getElementById('road'), { childList: true });
+  window.fitAll();
+  if (page >= 0) updateHeader();
+})();
+
 </script>
 </body>
 </html>
