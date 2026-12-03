@@ -551,7 +551,7 @@ var RU = {"매우 그렇다": "Совершенно верно", "대체로 그�
 var LANG = 'ko'; try { if (localStorage.getItem('survey2026-lang') === 'ru') LANG = 'ru'; } catch (e) {}
 function L(s) { return LANG === 'ru' && RU[s] != null ? RU[s] : s; }
 /* ===== 설정 ===== */
-var CFG = { start: '2026-11-30', end: '2026-12-03', endLabel: '12. 3.(목)', total: 31 };
+var CFG = { start: '2026-12-04', end: '2026-12-08', endLabel: '12. 8.(화)', total: 31 };
 /* 반별 재적 인원 (청학중학교 재적현황표 2026. 11. 26. 확인) */
 var CLASS_N = [[17, 16, 17, 17, 16], [20, 20, 20, 20], [20, 20, 20, 19, 17]];
 var CLASSES = CLASS_N.map(function (g) { return g.length; });
@@ -565,12 +565,12 @@ var AREAS = [
   { k: '3', ic: '🤝', short: '전문적 학습공동체', mini: '전학공', name: '학생의 성장을 이끄는 전문적 학습공동체 운영' },
   { k: '4', ic: '🌱', short: '전반적인 운영', mini: '전반 운영', name: '결대로자람학교 운영 전반에 대한 생각' },
   { k: 'E', ic: '💬', short: '다음 해를 위한 의견', mini: '선택·서술', name: '복수 선택 3문항 · 서술형 1문항 · 비워도 제출할 수 있어요', extra: true },
-  { k: 'C', ic: '📊', short: '학교자체평가 공통지표', mini: '공통지표', name: 'PART 02 · 공통지표 6개를 우수 · 적정 · 보완으로 평가해 주세요', part2: true }
+  { k: 'C', ic: '📊', short: '학교자체평가 공통지표', mini: '공통지표', name: 'PART 01 · 공통지표 6개를 우수 · 적정 · 보완으로 평가해 주세요', part2: true }
 ];
 var SUBS = {
   '1-1': '수평적 소통과 협력의 학교문화 조성', '1-2': '함께 만들어가는 신뢰와 존중의 관계 형성', '1-3': '모두의 성장을 이끄는 교육지원체제 마련',
   '2-1': '앎과 삶을 연결하는 미래형교육과정 운영', '2-2': '학생의 주도적 성장을 위한 수업·평가 혁신 강화',
-  'C1-': 'PART 02 공통지표 · 올바로 교육', 'C2-': 'PART 02 공통지표 · 결대로 교육', 'C3-': 'PART 02 공통지표 · 세계로 교육',
+  'C1-': 'PART 01 공통지표 · 올바로 교육', 'C2-': 'PART 01 공통지표 · 결대로 교육', 'C3-': 'PART 01 공통지표 · 세계로 교육',
   '3-1': '연구와 실천을 위한 지원체제 조성', '3-2': '교육과정 기획·실행을 위한 전문성 신장', '4-1': '전반적인 운영'
 };
 var SELF_IND = {
@@ -719,7 +719,7 @@ var AREAS_P = [
 var ROLES = {
   P: { q: QP, a: AREAS_P, name: '학부모', h1: '학부모님, 올 한 해 어떠셨나요?', p: '보내주신 의견은 결대로자람학교 성장평가와 학교자체평가에 함께 쓰이고, 내년 교육계획에 꼭 반영하겠습니다.',
        cls: '자녀 학년 · 반 (자녀가 여럿이면 한 자녀 기준)', lock: '🔒 응답은 익명으로 처리됩니다 · 자녀 학년·반은 참여율 확인에만 사용합니다 · 💾 자동 저장', done: '보내주신 소중한 의견은 내년 교육계획에 반영하겠습니다.' },
-  T: { q: Q, a: AREAS, name: '교직원', h1: '선생님의 한 해, 어떠셨나요?', p: '결대로자람학교 성장평가와 학교자체평가에 함께 쓰이고, 다음 해 교육계획에 반영됩니다.',
+  T: { q: Q, a: AREAS.filter(function (a) { return a.part2; }).concat(AREAS.filter(function (a) { return !a.part2; })), name: '교직원', h1: '선생님의 한 해, 어떠셨나요?', p: '결대로자람학교 성장평가와 학교자체평가에 함께 쓰이고, 다음 해 교육계획에 반영됩니다.',
        lock: '🔒 성명은 참여 확인에만 쓰고 응답과 따로 저장해요 · 💾 답은 자동 저장돼요' },
   S: { q: QS, a: AREAS_S, name: '직원', h1: '올 한 해, 어떠셨나요?', p: '학교자체평가에 쓰이고, 다음 해 교육계획에 반영됩니다.',
        lock: '🔒 성명은 참여 확인에만 쓰고 응답과 따로 저장해요 · 💾 답은 자동 저장돼요' },
@@ -745,7 +745,7 @@ function setIntro(r) {
   document.getElementById('clsBox').style.display = anon ? 'block' : 'none';
   if (R.cls) document.getElementById('clsLbl').textContent = L(R.cls);
   document.getElementById('doneTx').textContent = L(R.done || '보내주신 의견은 내년 교육계획에 꼭 반영할게요.');
-  document.getElementById('infoChip').textContent = LANG === 'ru' ? '⏱ ~' + ROLE_INFO[r].mins + ' мин · ' + lk + ' вопр. + ' + ex : '⏱ 약 ' + ROLE_INFO[r].mins + '분 · ' + lk + '문항 + ' + (r === 'St' ? '서술 ' : '선택·서술 ') + ex + (nc ? ' + 공통지표 ' + nc : '');
+  document.getElementById('infoChip').textContent = LANG === 'ru' ? '⏱ ~' + ROLE_INFO[r].mins + ' мин · ' + lk + ' вопр. + ' + ex : '⏱ 약 ' + ROLE_INFO[r].mins + '분 · ' + (nc ? '공통지표 ' + nc + ' + ' : '') + lk + '문항 + ' + (r === 'St' ? '서술 ' : '선택·서술 ') + ex;
 }
 
 /* 용어 도움말 */
@@ -1052,7 +1052,7 @@ function placeSticky() { document.getElementById('hdr').style.top = '0px'; }
 
 
 /* ===== PART 02 공통지표: 카드 · 2026 추진 실적 보기 ===== */
-function partTag(pi) { return ROLE !== 'T' ? '' : (RAREAS[pi].part2 ? 'PART 02 · ' : 'PART 01 · '); }
+function partTag(pi) { return ROLE !== 'T' ? '' : (RAREAS[pi].part2 ? 'PART 01 · ' : 'PART 02 · '); }
 function cCard(q) {
   var x = ciOf(q);
   return '<div class="cind">' + esc(x.c) + ' ' + esc(x.n) + '<small>' + esc(x.area) + '</small></div>' +
