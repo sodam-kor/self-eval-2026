@@ -701,6 +701,41 @@ html.sx .page, html.sx #reviewPage, html.sx #donePage { animation: sxIn .18s eas
   html.sx .cta button { min-height: 52px; }
 }
 
+/* ===== 최종 검수(12/3) 반영: 작은 글씨 14px 이상, 휴대폰 확인 목록 2줄 ===== */
+html.sx .fsbox .lb, html.sx .fsctl button { font-size: 14px; }
+html.sx .brand .s2 { font-size: 14px; }
+html.sx .road .p, html.sx .hdr .no { font-size: 14px; }
+html.sx .road .c, html.sx .sx-save, html.sx .sx-cnt2 { font-size: calc(14px * var(--fs)); }
+html.sx .cover .sx-kick2, html.sx .sx-facts .k, html.sx .sx-facts .v small, html.sx .sx-hb, html.sx .sx-silhint,
+html.sx .cind small, html.sx .qh .hint, html.sx .df .src, html.sx .sx-omr .lg, html.sx .sx-omr .ch span { font-size: calc(14.5px * var(--fs)); }
+html.sx .rvn { font-size: calc(14px * var(--fs)); }
+html.sx .sx-shared { display: block; margin-top: 4px; }
+@media (max-width: 560px) {
+  html.sx .fsbox .lb, html.sx .fsctl button { font-size: 14px; }
+  html.sx .hdr .no { font-size: 13px; padding: 0 6px; }  /* 휴대폰: 배지는 13px(제목 자리 확보) */
+  html.sx .road .p { font-size: 11.5px; white-space: nowrap; }
+  html.sx .sx-facts .v small, html.sx .sx-hb { font-size: calc(14px * var(--fs)); }
+  html.sx .scale button { font-size: calc(14px * var(--fs)); padding: 6px 1px; line-height: 1.25; word-break: keep-all; }
+  html.sx .sc3 button { font-size: calc(14px * var(--fs)); line-height: 1.3; word-break: keep-all; }
+}
+html.sx .rvt { white-space: normal !important; text-overflow: clip !important; overflow: hidden; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.4; }
+html.sx #resume .sx-sub { display: block; font-size: calc(14px * var(--fs)); color: var(--sub); font-weight: 500; margin-top: 2px; }
+/* 휴대폰: 챕터 지도는 3칸×2줄, 상단 버튼은 글씨 크기와 상관없이 고정 → 제목과 겹치지 않게 */
+html.sx .hdr .top > :not(.no):not(.sx-hbtns) { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 560px) {
+  html.sx .road { grid-template-columns: repeat(3, 1fr) !important; row-gap: 10px; }
+  html.sx .road::before { display: none; }
+  html.sx .road .p { font-size: 13px; }
+  html.sx .road .n, html.sx .road .c { font-size: 14px; }
+  html.sx .sx-hb { font-size: 14px; padding: 4px 7px; }
+  html.sx.fs-up .hdr .top { flex-wrap: wrap; row-gap: 6px; }
+  html.sx.fs-up .hdr .top .sx-hbtns { order: -1; width: 100%; justify-content: flex-end; }
+}
+@media (max-width: 360px) {
+  html.sx .hdr .top { flex-wrap: wrap; row-gap: 6px; }
+  html.sx .hdr .top .sx-hbtns { order: -1; width: 100%; justify-content: flex-end; }
+}
+
 </style>
 </head>
 <body>
@@ -1454,7 +1489,7 @@ setRole(AUDK); placeSticky(); go(-1); checkDraft(); checkSent();
   var FS = [['1', '기본'], ['1.15', '크게'], ['1.3', '아주 크게']];
   function setFs(v) {
     if (!FS.some(function (f) { return f[0] === v; })) v = '1';
-    H.style.setProperty('--fs', v); H.classList.toggle('fs-xl', v === '1.3');
+    H.style.setProperty('--fs', v); H.classList.toggle('fs-xl', v === '1.3'); H.classList.toggle('fs-up', v !== '1');
     $$('.fsctl button').forEach(function (b) { var on = b.getAttribute('data-fs') === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     var hb = $('#sxFs'); if (hb) hb.innerHTML = '<span class="lx">글씨 </span>' + FS.filter(function (f) { return f[0] === v; })[0][1];
     try { localStorage.setItem('survey-fs', v); } catch (e) {}
@@ -1492,7 +1527,19 @@ setRole(AUDK); placeSticky(); go(-1); checkDraft(); checkSent();
   D.getElementById('who').setAttribute('aria-describedby', 'lockTx');
   D.getElementById('lockTx').innerHTML =
     '<b>개인정보 보호</b> · 성명은 참여 여부 확인에만 쓰며, 응답 내용과 <b>따로 저장</b>되어 누가 어떻게 답했는지 연결되지 않습니다.<br>' +
-    '<b>저장 안내</b> · 답은 <b>이 기기에 자동 임시 저장</b>되어 창을 닫아도 이어서 할 수 있어요. 마지막에 <b>‘최종 제출하기’</b>를 눌러야 학교로 전달됩니다.';
+    '<b>저장 안내</b> · 답은 <b>이 기기에 자동 임시 저장</b>되어 창을 닫아도 이어서 할 수 있어요. 마지막에 <b>‘최종 제출하기’</b>를 눌러야 학교로 전달됩니다.' +
+    '<span class="sx-shared"><b>공용 PC 안내</b> · 교무실 등 여러 사람이 쓰는 PC에서는 끝까지 제출해 주세요. 중간에 그만두실 때는 다시 열어 <b>‘처음부터’</b>를 누르면 임시 저장이 지워집니다.</span>' +
+    '<span class="sx-shared"><b>제출은 한 번</b> · 같은 성명으로는 한 번만 제출할 수 있습니다.</span>';
+  /* 이 기기 제출 기록 안내: 공용 PC에서는 다른 선생님도 응답할 수 있도록 막지 않고, 중복은 서버가 성명으로 막음 */
+  window.checkSent = function () {
+    var t = null; try { t = localStorage.getItem(SENT); } catch (e) {}
+    if (!t) return;
+    var box = D.getElementById('resume');
+    if (box.style.display === 'block') return;
+    box.innerHTML = '✓ 이 기기에서 설문이 제출된 기록이 있습니다. 감사합니다!<br><span class="sx-sub">다른 선생님이시라면 본인 성명을 입력하고 응답해 주세요. 같은 성명으로는 한 번만 제출됩니다.</span>';
+    box.style.display = 'block';
+  };
+  (function () { var box = D.getElementById('resume'); if (box && box.style.display === 'block' && /이미 제출/.test(box.textContent)) { box.style.display = 'none'; window.checkSent(); } })();
   var kh = $('.kbdhint'); if (kh) kh.textContent = 'PC에서는 숫자키 1~5로도 답할 수 있어요 (아직 답하지 않은 첫 문항에 입력).';
 
   /* 챕터 지도에 PART 표시 */
