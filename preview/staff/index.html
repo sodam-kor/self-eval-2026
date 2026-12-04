@@ -826,7 +826,7 @@ var RU = {"매우 그렇다": "Совершенно верно", "대체로 그�
 var LANG = 'ko'; try { if (localStorage.getItem('survey2026-lang') === 'ru') LANG = 'ru'; } catch (e) {}
 function L(s) { return LANG === 'ru' && RU[s] != null ? RU[s] : s; }
 /* ===== 설정 ===== */
-var CFG = { start: '2026-12-04', end: '2026-12-08', endLabel: '12. 8.(화)', total: 31 };
+var CFG = { start: '2026-12-07', end: '2026-12-09', endLabel: '12. 9.(수)', total: 31 };
 /* 반별 재적 인원 (청학중학교 재적현황표 2026. 11. 26. 확인) */
 var CLASS_N = [[17, 16, 17, 17, 16], [20, 20, 20, 20], [20, 20, 20, 19, 17]];
 var CLASSES = CLASS_N.map(function (g) { return g.length; });
@@ -1080,7 +1080,7 @@ function renderDue() {
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var days = Math.round((new Date(CFG.end + 'T00:00:00') - today) / 86400000);
   var due = document.getElementById('dueChip');
-  due.classList.remove('late'); var RL = LANG === 'ru', ER = '8 декабря (вт)';
+  due.classList.remove('late'); var RL = LANG === 'ru', ER = '9 декабря (ср)';
   if (days > 0) due.innerHTML = RL ? '📅 До ' + ER + ' · <b>D-' + days + '</b>' : '📅 ' + CFG.endLabel + '까지 <b>D-' + days + '</b>';
   else if (days === 0) due.innerHTML = RL ? '📅 <b>Последний день</b> · ' + ER : '📅 <b>오늘 마감</b> · ' + CFG.endLabel;
   else { due.innerHTML = RL ? '📅 Срок: ' + ER + ' · <b>ответить можно и сейчас</b>' : '📅 마감 ' + CFG.endLabel + ' · <b>지금도 응답할 수 있어요</b>'; due.classList.add('late'); }
