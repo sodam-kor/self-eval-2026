@@ -10,7 +10,7 @@
 <style>
 :root{--navy:#1f3a68;--navy2:#2c4f8a;--line:#d5dbe6;--bg:#eef1f6;--ink:#1d2433;--sub:#5c6678;--warn:#c2410c;--cT:#1f3a68;--cSt:#0f8a7e;--cP:#d9822b}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.6}
+body{margin:0;background:var(--bg);font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
 .wrap{max-width:760px;margin:0 auto;padding:0 0 60px}
 header{background:var(--navy);color:#fff;padding:26px 22px 20px}
 header .k{font-size:13px;opacity:.85;letter-spacing:.3px}
@@ -100,6 +100,12 @@ select{font:inherit;font-size:16px;padding:9px 12px;border:1px solid #c4ccda;bor
 .send{display:block;width:100%;font:inherit;font-size:18px;font-weight:800;padding:15px;border:0;border-radius:10px;background:var(--navy);color:#fff;cursor:pointer}
 .skip{display:block;width:100%;margin-top:10px;font:inherit;font-size:16px;font-weight:700;padding:13px;border:2px solid #c4ccda;border-radius:10px;background:#fff;color:#334;cursor:pointer}
 .skip:disabled{color:#9aa6bb;cursor:default}
+.guide{list-style:none;margin:10px 0 14px;padding:13px 16px 12px;background:#f4f6fa;border:1px solid #e4e9f1;border-radius:10px;display:grid;gap:8px}
+.guide li{position:relative;padding-left:17px;font-size:14.5px;line-height:1.65;color:#2b3448;letter-spacing:-.2px}
+.guide li::before{content:'';position:absolute;left:3px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--navy2)}
+.guide b{color:var(--navy);font-weight:700}
+.guide .key{display:inline-block;font-size:12.5px;font-weight:700;color:var(--navy);background:#fff;border:1px solid #c5d3ea;border-radius:999px;padding:0 9px;line-height:1.65;margin:0 1px}
+.guide .badge{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#0f6b5f;border-radius:999px;padding:0 9px;line-height:1.7;margin:0 1px}
 .opt{font-size:14px;color:#334;background:#f3f6fb;border-radius:8px;padding:9px 12px;margin:10px 0 0;line-height:1.55}
 .send:disabled{background:#9aa6bb;cursor:default}
 .err{color:var(--warn);font-size:14px;margin:8px 2px 0;min-height:1em}
@@ -109,7 +115,7 @@ select{font:inherit;font-size:16px;padding:9px 12px;border:1px solid #c4ccda;bor
 .again{margin-top:14px;font:inherit;font-size:14px;background:none;border:0;color:var(--navy2);text-decoration:underline;cursor:pointer}
 footer{text-align:center;font-size:12.5px;color:#8a93a5;padding:0 16px}
 [hidden]{display:none!important}
-@media (max-width:560px){.dh,.di{grid-template-columns:1fr 84px 34px;gap:6px}.dm{grid-template-columns:1fr 32px}.adb{padding:8px 9px 6px}details.ad>summary{padding:6px 6px}.dg{padding:6px 7px 3px}header h1{font-size:20px}.tl,.op{grid-template-columns:1fr}.area{grid-template-columns:1fr}.kpi .v{font-size:21px}}
+@media (max-width:560px){.guide br{display:none}.guide{padding:12px 13px 11px}.guide li{font-size:14px}.dh,.di{grid-template-columns:1fr 84px 34px;gap:6px}.dm{grid-template-columns:1fr 32px}.adb{padding:8px 9px 6px}details.ad>summary{padding:6px 6px}.dg{padding:6px 7px 3px}header h1{font-size:20px}.tl,.op{grid-template-columns:1fr}.area{grid-template-columns:1fr}.kpi .v{font-size:21px}}
 </style>
 </head>
 <body>
@@ -155,7 +161,7 @@ footer{text-align:center;font-size:12.5px;color:#8a93a5;padding:0 16px}
         <select id="c"><option value="" data-t="sel">선택</option></select>
       </div>
       <p class="hint" id="whoHint" style="margin:8px 0 0"></p>
-      <p class="opt">의견은 <b>보내고 싶으신 분만</b> 적어 주시면 됩니다. 따로 의견이 없으시면 맨 아래 <b>[의견 없이 자료만 확인했어요]</b>를 눌러 주세요. 참여 인원만 이름 없이 집계합니다.</p>
+      <ul class="guide" style="margin:12px 0 0"><li>아래 두 질문은 모두 <b>선택</b>입니다. <br>나누고 싶은 생각이 있으신 분만 적어 주세요.</li><li>의견이 없으시면 맨 아래 <br><span class="key">의견 없이 자료만 확인했어요</span>를 눌러 주세요.</li><li><b>이름은 받지 않으며</b>, 참여 인원만 집계합니다.</li></ul>
     </section>
 
     <div id="qs" hidden>
@@ -266,11 +272,11 @@ var RU = {
   g: { T: 'Учителя', St: 'Ученики', P: 'Родители' }, pts: 'б.', ppl: 'чел.',
   area: ['Школьная культура', 'Учебная программа', 'Сообщества учителей', 'Работа школы в целом']
 };
-var KO = { whoSt: '내 학년과 반을 골라 주세요. 이름은 받지 않아요.', whoP: '자녀의 학년을 골라 주세요. 자녀가 여럿이면 한 명만 고르셔도 됩니다.', whoT: '이름은 받지 않습니다.',
+var KO = { whoSt: '내 학년과 반을 골라 주세요. 이름은 받지 않아요.', whoP: '자녀의 학년을 골라 주세요. 자녀가 여럿이면 한 명만 고르셔도 됩니다.', whoT: '',
   errRole: '응답하시는 분(교직원·학생·학부모)을 골라 주세요.', errText: '두 질문 중 하나 이상 적어 주세요. 의견이 없으시면 아래 [의견 없이 자료만 확인했어요]를 눌러 주세요.', errWho: '학년을 골라 주세요.', errNet: '보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.', sending: '보내는 중…',
-  rH: '영역별 결과', rHint: '2026 교육공동체 만족도 조사 · 5점 만점 응답을 100점으로 바꾼 점수예요. 영역을 누르면 문항별 수치를 자세히 볼 수 있어요.', rTop: '문항별로 보면', rUp: '▲ 높게 평가', rDn: '▼ 상대적으로 낮게 평가',
+  rH: '영역별 결과', rHint: '<ul class="guide"><li><b>2026 교육공동체 만족도 조사</b> 결과입니다.</li><li>5점 만점 응답을 <b>100점으로 환산</b>한 점수예요.</li><li>영역마다 있는 <span class="key">자세히 보기 ▾</span>를 누르면 <br><b>문항별 평균과 긍정 응답 비율</b>을 볼 수 있어요.</li></ul>', rTop: '문항별로 보면', rUp: '▲ 높게 평가', rDn: '▼ 상대적으로 낮게 평가',
   rNote: '※ 결대로자람학교 성장평가 공통 문항(교육청 제시)만 계산했어요. 전문적학습공동체 영역은 학생·학부모에게는 "선생님의 수업 노력" 문항이에요.',
-  oH: '교육공동체 의견', oHint: '만족도 조사의 선택형 문항 응답과 서술형 의견을 빠짐없이 정리하였습니다. 소수의 의견도 누락되지 않도록 하였으며, 유사한 의견은 주제별로 묶어 제시하였습니다.<br>서술형 의견은 개인을 식별할 수 있는 내용을 제외하고, 응답자의 표현과 취지를 최대한 살려 정리하였습니다. 여러 응답자가 공통으로 제시한 의견은 ‘다수 제시 의견’으로 별도 표시하였습니다.', many: '다수 제시 의견', sUp: '👍 좋았던 점', sDn: '🔧 바라는 점',
+  oH: '교육공동체 의견', oHint: '<ul class="guide"><li>만족도 조사의 <b>선택형 문항 응답과 서술형 의견을 빠짐없이</b> 정리하였습니다.</li><li><b>소수의 의견도 누락되지 않도록</b> 하였으며, <br>유사한 의견은 <b>주제별로 묶어</b> 제시하였습니다.</li><li>서술형 의견은 <b>개인을 식별할 수 있는 내용을 제외</b>하고, <br>응답자의 표현과 취지를 최대한 살려 정리하였습니다.</li><li>여러 응답자가 공통으로 제시한 의견은 <br><span class="badge">다수 제시 의견</span>으로 별도 표시하였습니다.</li><li>아래에서 <span class="key">교직원</span> <span class="key">학생</span> <span class="key">학부모</span>를 눌러 바꿔 보실 수 있어요.</li></ul>', many: '다수 제시 의견', sUp: '👍 좋았던 점', sDn: '🔧 바라는 점',
   g: { T: '교직원', St: '학생', P: '학부모' }, pts: '점', ppl: '명',
   area: ['학교문화', '교육과정', '전문적학습공동체', '운영 전반'] };
 
@@ -294,7 +300,7 @@ function applyStatic() {
 function renderRes() {
   if (!R) { $('res').hidden = $('ops').hidden = true; return; }
   var g = txt('g');
-  var h = '<div class="sec"><span class="no">1</span><h2>' + txt('rH') + '</h2></div><p class="hint">' + txt('rHint') + '</p><div class="kpis">';
+  var h = '<div class="sec"><span class="no">1</span><h2>' + txt('rH') + '</h2></div>' + txt('rHint') + '<div class="kpis">';
   G.forEach(function (k) {
     var r = R[k];
     h += '<div class="kpi" style="--c:' + C[k] + '"><div class="l">' + g[k] + '</div><div class="v">' + r.score.toFixed(1) + '<small>' + txt('pts') + '</small></div>'
@@ -331,7 +337,7 @@ function renderRes() {
 function renderOps() {
   var g = txt('g'), s = R[view].sum, L = function (x) { return esc(ru() ? x[1] : x[0]); };
   var blk = function (arr) { return arr.map(function (t) { return '<div class="th"><h5>' + L(t.h) + (t.many ? '<span class="many">' + txt('many') + '</span>' : '') + '</h5><ul>' + t.i.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ul></div>'; }).join(''); };
-  var h = '<div class="sec"><span class="no">2</span><h2>' + txt('oH') + '</h2></div><p class="hint" style="margin:4px 0 0">' + txt('oHint') + '</p><div class="vt">';
+  var h = '<div class="sec"><span class="no">2</span><h2>' + txt('oH') + '</h2></div>' + txt('oHint') + '<div class="vt">';
   G.forEach(function (k) { h += '<button type="button" data-v="' + k + '" style="--c:' + C[k] + '"' + (k === view ? ' class="on"' : '') + '>' + g[k] + '</button>'; });
   h += '</div><div class="op"><div style="--oc:#0f6b5f"><div class="ghd">' + txt('sUp') + '</div>' + blk(s.good) + '</div>'
     + '<div style="--oc:var(--warn)"><div class="ghd">' + txt('sDn') + '</div>' + blk(s.next) + '</div></div>';
@@ -371,6 +377,7 @@ function renderForm() {
   $('whoBox').hidden = aud === 'T';
   $('c').hidden = $('cL').hidden = aud !== 'St';
   $('whoHint').textContent = txt(aud === 'St' ? 'whoSt' : aud === 'P' ? 'whoP' : 'whoT');
+  $('whoHint').hidden = !$('whoHint').textContent;
   fillClasses();
 }
 function render() { applyStatic(); renderRes(); renderForm(); }
