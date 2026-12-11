@@ -12,6 +12,12 @@
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
 .wrap{max-width:760px;margin:0 auto;padding:0 0 60px}
+.fs{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:14px 16px -4px}
+.fs span{font-size:13px;font-weight:600;color:var(--sub)}
+.fs .seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.fs button{font:inherit;font-weight:700;color:#4a5468;background:none;border:0;border-radius:999px;min-width:40px;height:34px;padding:0 10px;cursor:pointer;line-height:1}
+.fs button:hover{background:#eef1f6}
+.fs button.on{background:var(--navy);color:#fff}
 header{background:var(--navy);color:#fff;margin:18px 16px 0;border-radius:12px;padding:24px 22px 22px 23px;display:flex;align-items:center;gap:18px;box-shadow:0 2px 8px rgba(31,58,104,.12)}
 header .ht{flex:1;min-width:0}
 header .logo{flex:none;width:64px;height:64px;border-radius:50%;background:#fff;padding:2px;box-shadow:0 0 0 3px rgba(255,255,255,.2)}
@@ -117,11 +123,20 @@ select{font:inherit;font-size:16px;padding:9px 12px;border:1px solid #c4ccda;bor
 .again{margin-top:14px;font:inherit;font-size:14px;background:none;border:0;color:var(--navy2);text-decoration:underline;cursor:pointer}
 footer{text-align:center;font-size:12.5px;color:#8a93a5;padding:0 16px}
 [hidden]{display:none!important}
-@media (max-width:560px){header{margin:14px 12px 0;padding:20px 16px 18px 23px;gap:12px}main{padding:12px 12px 16px}header .logo{width:50px;height:50px}.guide br{display:none}.guide{padding:12px 13px 11px}.guide li{font-size:14px}.dh,.di{grid-template-columns:1fr 84px 34px;gap:6px}.dm{grid-template-columns:1fr 32px}.adb{padding:8px 9px 6px}details.ad>summary{padding:6px 6px}.dg{padding:6px 7px 3px}header h1{font-size:20px}.tl,.op{grid-template-columns:1fr}.area{grid-template-columns:1fr}.kpi .v{font-size:21px}}
+@media (max-width:560px){.fs{margin:12px 12px -2px}.fs button{min-width:38px}header{margin:14px 12px 0;padding:20px 16px 18px 23px;gap:12px}main{padding:12px 12px 16px}header .logo{width:50px;height:50px}.guide br{display:none}.guide{padding:12px 13px 11px}.guide li{font-size:14px}.dh,.di{grid-template-columns:1fr 84px 34px;gap:6px}.dm{grid-template-columns:1fr 32px}.adb{padding:8px 9px 6px}details.ad>summary{padding:6px 6px}.dg{padding:6px 7px 3px}header h1{font-size:20px}.tl,.op{grid-template-columns:1fr}.area{grid-template-columns:1fr}.kpi .v{font-size:21px}}
 </style>
 </head>
 <body>
 <div class="wrap">
+<div class="fs" role="group" aria-label="글자 크기">
+  <span>글자 크기</span>
+  <div class="seg">
+    <button type="button" data-z="0.92" style="font-size:12px" aria-label="작게">가</button>
+    <button type="button" data-z="1" style="font-size:14px" aria-label="보통">가</button>
+    <button type="button" data-z="1.12" style="font-size:16px" aria-label="크게">가</button>
+    <button type="button" data-z="1.25" style="font-size:18px" aria-label="아주 크게">가</button>
+  </div>
+</div>
 <header>
   <div class="ht">
   <button class="lang" id="lang" type="button" hidden>🌐 Русский</button>
@@ -435,6 +450,16 @@ function post(body, view) {
     .catch(function () { err.textContent = txt('errNet'); })
     .then(function () { btn.disabled = sk.disabled = false; btn.textContent = '의견 보내기'; sk.textContent = '👀 의견 없이 자료만 확인했어요'; });
 }
+
+// 글자 크기: 화면 전체를 비율로 키우고 줄이며, 이 기기에 기억
+function setZoom(z) {
+  document.querySelector('.wrap').style.zoom = z;
+  document.querySelectorAll('.fs button').forEach(function (b) { b.classList.toggle('on', +b.dataset.z === +z); b.setAttribute('aria-pressed', +b.dataset.z === +z); });
+  try { localStorage.setItem('reflect2026-zoom', z); } catch (e) {}
+}
+document.querySelectorAll('.fs button').forEach(function (b) { b.onclick = function () { setZoom(b.dataset.z); }; });
+var z0 = '1'; try { z0 = localStorage.getItem('reflect2026-zoom') || '1'; } catch (e) {}
+setZoom(z0);
 
 var start = { '#staff': 'T', '#student': 'St', '#parent': 'P' }[location.hash];
 lang = 'ko'; setAud('T');
