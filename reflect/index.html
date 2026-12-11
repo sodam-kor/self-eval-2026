@@ -41,18 +41,22 @@ main{padding:18px 16px}
 .bar{display:grid;grid-template-columns:44px 1fr 40px;gap:6px;align-items:center;font-size:12.5px;color:var(--sub)}
 .bar .t{height:10px;background:#eef1f6;border-radius:2px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--c)}
 .bar b{color:var(--ink);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
-details.ad{border-top:1px solid #edf0f5}
-details.ad>summary{list-style:none;cursor:pointer;border-top:0;border-radius:6px}
+details.ad{border-top:1px solid #edf0f5;padding:6px 0}
+details.ad>summary{list-style:none;cursor:pointer;border:1px solid transparent;border-radius:10px;padding:6px 8px}
 details.ad>summary::-webkit-details-marker{display:none}
-details.ad>summary:hover{background:#f6f8fb}
-.area .more{display:block;font-size:11.5px;font-weight:600;color:var(--navy2);margin-top:2px}
-.area .more::after{content:' ▾'}
-details.ad[open] .area .more::after{content:' ▴'}
-details.ad[open] .area .more{color:var(--sub)}
-.adb{background:#f6f8fb;border-radius:8px;padding:10px 12px 8px;margin:2px 0 10px}
+details.ad>summary:hover{background:#f6f8fb;border-color:#e3e8f0}
+.area .more{display:flex;width:max-content;align-items:center;gap:4px;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--navy);background:#fff;border:1.5px solid var(--navy2);border-radius:999px;padding:3px 11px 3px 12px;white-space:nowrap}
+.area .more::before{content:'자세히 보기'}
+.area .more::after{content:'▾';font-size:11px}
+details.ad[open]>summary{background:#eaf0fa;border-color:#c5d3ea;border-bottom-color:#eaf0fa;border-radius:10px 10px 0 0}
+details.ad[open] .area .more{background:var(--navy);color:#fff;border-color:var(--navy)}
+details.ad[open] .area .more::before{content:'접기'}
+details.ad[open] .area .more::after{content:'▴'}
+.adb{background:#fff;border:1px solid #c5d3ea;border-top:4px solid #eaf0fa;border-radius:0 0 10px 10px;padding:10px 12px 8px;margin:0 0 6px;box-shadow:inset 0 0 0 0 #000}
+.dg{background:#f8fafd;border-radius:8px;padding:8px 10px 4px}
 .dh,.di{display:grid;grid-template-columns:1fr 150px 54px;gap:8px;align-items:center}
 .dh{font-size:11.5px;color:var(--sub);padding:0 0 4px}.dh span:nth-child(n+2){text-align:right}
-.dg{margin:6px 0 4px}.dgh{font-size:13px;font-weight:800;color:var(--c);margin:0 0 2px}
+.dg{margin:8px 0 4px}.dgh{font-size:13px;font-weight:800;color:var(--c);margin:0 0 2px}
 .di{font-size:13.5px;padding:4px 0;border-top:1px solid #e6eaf1}
 .dl{line-height:1.35}.dl small{color:#8a93a5;margin-right:4px;font-size:11px}
 .dm{display:grid;grid-template-columns:1fr 36px;gap:6px;align-items:center}
@@ -105,7 +109,7 @@ select{font:inherit;font-size:16px;padding:9px 12px;border:1px solid #c4ccda;bor
 .again{margin-top:14px;font:inherit;font-size:14px;background:none;border:0;color:var(--navy2);text-decoration:underline;cursor:pointer}
 footer{text-align:center;font-size:12.5px;color:#8a93a5;padding:0 16px}
 [hidden]{display:none!important}
-@media (max-width:560px){.dh,.di{grid-template-columns:1fr 84px 34px;gap:6px}.dm{grid-template-columns:1fr 32px}.adb{padding:8px 9px 6px}header h1{font-size:20px}.tl,.op{grid-template-columns:1fr}.area{grid-template-columns:1fr}.kpi .v{font-size:21px}}
+@media (max-width:560px){.dh,.di{grid-template-columns:1fr 84px 34px;gap:6px}.dm{grid-template-columns:1fr 32px}.adb{padding:8px 9px 6px}details.ad>summary{padding:6px 6px}.dg{padding:6px 7px 3px}header h1{font-size:20px}.tl,.op{grid-template-columns:1fr}.area{grid-template-columns:1fr}.kpi .v{font-size:21px}}
 </style>
 </head>
 <body>
@@ -298,7 +302,7 @@ function renderRes() {
   });
   h += '</div>';
   txt('area').forEach(function (an, i) {
-    h += '<details class="ad"><summary class="area"><div class="an">' + an + '<span class="more">자세히 보기</span></div><div class="bars">';
+    h += '<details class="ad"><summary class="area"><div class="an">' + an + '<span class="more" aria-hidden="true"></span></div><div class="bars">';
     G.forEach(function (k) {
       var v = R[k].areas[i];
       h += '<div class="bar" style="--c:' + C[k] + '"><span>' + g[k] + '</span><span class="t"><i style="width:' + v + '%"></i></span><b>' + v.toFixed(1) + '</b></div>';
